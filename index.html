@@ -116,6 +116,14 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
 .fan img:nth-child(1){transform:rotate(-12deg) translateX(-70%);border-color:var(--gold)}.fan img:nth-child(2){transform:translateY(-4%);z-index:1;border-color:var(--otu)}.fan img:nth-child(3){transform:rotate(12deg) translateX(70%)}
 @media (max-aspect-ratio:1/1){.hats{grid-template-columns:1fr;gap:12px}.hat{grid-template-columns:min(38vw,19svh) 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center}.hat .hv{grid-row:1/3;margin:0}.hat b{align-self:end}.hat span{align-self:start}}
 @media (prefers-reduced-motion:reduce){.led circle,.gear{animation:none!important}}
+.terms{display:flex;gap:4px;height:clamp(64px,calc(var(--u)*9),130px)}
+.terms div{flex:var(--w) 1 0;min-width:3.2em;border-radius:10px;background:linear-gradient(180deg,var(--gold),#b98322);color:#111;display:grid;align-content:center;justify-items:center;transform-origin:left;transform:scaleX(0)}
+.slide.on .terms div{animation:grow .6s cubic-bezier(.2,.7,.2,1) forwards}.slide.on .terms div:nth-child(2){animation-delay:.25s}.slide.on .terms div:nth-child(3){animation-delay:.5s}.slide.on .terms div:nth-child(4){animation-delay:.75s}
+@keyframes grow{to{transform:none}}
+.terms b{font-size:1.25em;font-weight:900;line-height:1}.terms span{font-size:.62em;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.terms .ex{background:#ffffff22;color:#fff;border:1px dashed #ffffff66}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:.66em;font-weight:700;padding:.35em .8em;border-radius:999px;background:#ffffff14;border:1px solid #ffffff2a}.chips .k{background:#e8b44a26;border-color:var(--gold);color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.terms div{transform:none!important;animation:none!important}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -268,10 +276,25 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
     <div class="c mid">
       <div class="when r">Earned at work</div>
       <div class="badges r">
-        <div class="badge"><b>CEQ1</b><span>Critical Environment Qualification, Level 1</span><i>Q1</i></div>
-        <div class="badge"><b>QEW1</b><span>Qualified Electrical Worker, Level 1</span><i>Q4</i></div>
+        <div class="badge"><b>CEQ1</b><span>Critical Environment Qualification, Level 1</span><i>First quarter of 2026</i></div>
+        <div class="badge"><b>QEW1</b><span>Qualified Electrical Worker, Level 1</span><i>Fourth quarter of 2026</i></div>
       </div>
       <p class="r dim" style="font-size:.8em">QEW1 took longer than I planned. I kept going until it was mine.</p>
+    </div>
+  </section>
+  <section class="slide" data-dur="9" aria-label="Kennesaw State">
+    <div class="bg quiet"><img class="kb" src="assets/bound-to-outlast.webp" alt=""></div>
+    <div class="c mid split">
+      <div class="r" style="display:grid;gap:.5em">
+        <div class="when">Kennesaw State · Engineering path</div>
+        <div class="big" style="font-size:calc(var(--big)*.7)">43<small>credits earned in 2026, alongside work.</small></div>
+      </div>
+      <div class="r" style="display:grid;gap:.9em">
+        <div class="terms" role="img" aria-label="Credits by term: Spring 18, Summer 6, Fall 16, plus 3 by exam">
+          <div style="--w:18"><b>18</b><span>Spring</span></div><div style="--w:6"><b>6</b><span>Summer</span></div><div style="--w:16"><b>16</b><span>Fall</span></div><div class="ex" style="--w:3"><b>+3</b><span>Exam</span></div>
+        </div>
+        <div class="chips"><span class="k">Chemistry</span><span class="k">Precalculus</span><span class="k">Programming I</span><span class="k">Intro to Engineering</span><span class="k">Technical Writing</span><span>College Algebra</span><span>Economics</span><span>Psychology</span><span>Political Science</span><span>World &amp; U.S. History</span><span>Art</span><span>Communication</span><span>English I &amp; II</span></div>
+      </div>
     </div>
   </section>
   <section class="slide" data-dur="12" aria-label="Every Box Checked">
