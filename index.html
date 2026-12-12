@@ -284,6 +284,23 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 .slide.on .sysok i{animation:breathe 2s ease-in-out infinite}.slide.on .sysok i:nth-child(2){animation-delay:.3s}.slide.on .sysok i:nth-child(3){animation-delay:.6s}
 @media (max-aspect-ratio:1/1){.panel{padding:.6em .8em .7em}.sws{gap:16px}.sysok{display:flex;margin:.3em 0 0}}
 @media (prefers-reduced-motion:reduce){.knob,.track{transition:none}.case.wait .dragme{animation:none}}
+.gridbg{position:absolute;inset:0;background:linear-gradient(#5be37d10 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#5be37d10 1px,transparent 1px) 0 0/40px 40px,radial-gradient(circle at 70% 40%,#1a2a20,#0b0c0f 70%)}
+.puzzle{display:grid;gap:.6em;padding:.8em .9em;border-radius:16px;background:#0a0d14e0;border:1px solid #ffffff22;box-shadow:0 20px 60px #000a}
+.pzstat{font-size:.6em;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:#ffffffb0}
+.pool{display:flex;flex-wrap:wrap;gap:.4em;min-height:2.2em}
+.pool button{font:inherit;font-size:.66em;font-weight:900;color:#fff;background:#ffffff14;border:1px solid #ffffff33;border-radius:99px;padding:.4em .8em;cursor:pointer;transition:transform .15s,opacity .2s}
+.pool button:hover{background:#ffffff22}.pool button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pool button.used{visibility:hidden;width:0;padding:0;margin:0;border:0;overflow:hidden}
+.pool button.buzz{animation:buzz .35s;border-color:#ff5a4e;color:#ff8a80}
+.pool .decoy.buzz::after{content:" · not first!"}
+.pool .decoy.out{text-decoration:line-through;text-decoration-color:#ff5a4e;opacity:.45}
+@keyframes buzz{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:.3em;counter-reset:sl}
+.slots li{counter-increment:sl;display:flex;align-items:center;gap:.5em;min-height:1.9em;padding:.15em .5em .15em .25em;border-radius:10px;border:1px dashed #ffffff26;font-size:.66em;font-weight:900;color:#fff}
+.slots li::before{content:counter(sl);display:grid;place-items:center;flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ffffff18;font-size:.85em;color:#ffffff90}
+.slots li.f{border:1px solid #5be37d88;background:#5be37d1c;animation:slotin .3s ease-out}@keyframes slotin{from{background:#5be37d55;box-shadow:0 0 18px #5be37d}}.slots li.f::before{background:#5be37d;color:#0b0c0f}
+.puzzle.solved{border-color:#5be37d;box-shadow:0 0 30px #5be37d44}.puzzle.solved .pzstat{color:#5be37d}
+@media (max-aspect-ratio:1/1){.puzzle{padding:.6em .7em}.slots li{min-height:1.7em}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -396,6 +413,21 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
         <div class="cgroup"><small>Fall · 6 classes</small><div class="chips"><span class="k">Chemistry</span><span class="k">Precalculus</span><span class="k">Programming I</span><span class="k">Technical Writing</span><span class="k">Intro to Engineering</span><span>Economics</span></div></div>
         <div class="cgroup"><small>By exam · 1</small><div class="chips"><span>English Comp I</span></div></div>
         <p class="legend"><span class="k">gold</span> = engineering core</p>
+      </div>
+    </div>
+  </section>
+  <section class="slide" data-dur="12" aria-label="Fall research">
+    <div class="bg quiet"><div class="gridbg"></div></div>
+    <div class="c mid split">
+      <div class="r" style="display:grid;gap:.6em">
+        <div class="when">Fall research · Technical Writing</div>
+        <h2>Fix the process <em>before</em> you automate it.</h2>
+        <p style="font-size:var(--b);color:#ffffffc0">My proposal: improve the work first, then pick the tool that fits it, rule-based or AI, with people still in the loop.</p>
+      </div>
+      <div class="puzzle r">
+        <div class="pzhead"><span class="pzstat" aria-live="polite">Tap my plan in order</span></div>
+        <div class="pool"><button type="button" data-k="3">Match the tool</button><button type="button" data-k="x" class="decoy">Buy a tool first</button><button type="button" data-k="1">Map the work</button><button type="button" data-k="5">Monitor</button><button type="button" data-k="2">Improve it</button><button type="button" data-k="4">Pilot</button></div>
+        <ol class="slots"><li></li><li></li><li></li><li></li><li></li></ol>
       </div>
     </div>
   </section>
@@ -610,14 +642,14 @@ document.getElementById("again").addEventListener("click",()=>show(0));
 
 /* hold anywhere to pause, like stories */
 let holdT=0,held=false;
-deck.addEventListener("pointerdown",e=>{if(e.target.closest("a,#ctl,.tabs,.reveal,.film,.again,.panel,.case,.mapw,.hold"))return;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
+deck.addEventListener("pointerdown",e=>{if(e.target.closest("a,#ctl,.tabs,.reveal,.film,.again,.panel,.case,.mapw,.hold,.puzzle"))return;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
 const up=()=>{clearTimeout(holdT);if(held){held=false;setPause(false)}};
 deck.addEventListener("pointerup",up);deck.addEventListener("pointercancel",up);
 deck.addEventListener("click",e=>{if(held)e.stopPropagation()},true);
 /* swipe */
 let sx=0,sy=0;
 deck.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-deck.addEventListener("touchend",e=>{if(e.target.closest&&e.target.closest(".case,.hold,.panel"))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1))}},{passive:true});
+deck.addEventListener("touchend",e=>{if(e.target.closest&&e.target.closest(".case,.hold,.panel,.puzzle"))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1))}},{passive:true});
 /* keys and TV remotes */
 addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest('[role=tab]')&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))return;
@@ -677,8 +709,18 @@ function hstop(){if(job.classList.contains("checked"))return;cancelAnimationFram
 hold.addEventListener("pointerdown",hstart);hold.addEventListener("pointerup",hstop);hold.addEventListener("pointerleave",hstop);hold.addEventListener("pointercancel",hstop);
 hold.addEventListener("click",e=>{e.stopPropagation();if(e.detail===0)hdone()});
 function jobReset(){cancelAnimationFrame(hraf);hp=0;ring.style.setProperty("--p",0);job.classList.remove("checked");hl.textContent="Hold to run a systems check"}
+/* 5. put the plan in order */
+const pz=document.querySelector(".puzzle"),pzS=pz.closest(".slide"),pzB=[...pz.querySelectorAll(".pool button")],pzL=[...pz.querySelectorAll(".slots li")],pzT=pz.querySelector(".pzstat");let pzN=0,pzAuto=0,pzTouched=false;
+function pzPlace(b){b.classList.add("used");pzL[pzN].textContent=b.textContent;pzL[pzN].classList.add("f");pzN++;
+  if(pzN===5){pz.classList.add("solved");pz.querySelector(".decoy").classList.add("out");pzT.textContent="Process fixed. Now automate it.";pzS.dataset.dur="3";bump()}else pzT.textContent=`${pzN} of 5`}
+function pzTry(b){if(pz.classList.contains("solved")||b.classList.contains("used"))return;
+  if(b.dataset.k==String(pzN+1)){pzPlace(b);bump()}else{b.classList.remove("buzz");void b.offsetWidth;b.classList.add("buzz")}}
+pzB.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();pzTouched=true;clearTimeout(pzAuto);pzTry(b)}));
+pz.addEventListener("click",stopC);
+function pzDemo(){if(pzTouched||pz.classList.contains("solved")||slides[cur]!==pzS)return;const b=pzB.find(x=>x.dataset.k==String(pzN+1));pzPlace(b);if(pzN<5)pzAuto=setTimeout(pzDemo,700)}
+function pzReset(){clearTimeout(pzAuto);pzN=0;pzTouched=false;pz.classList.remove("solved");pzS.dataset.dur="12";pzT.textContent="Tap my plan in order";pzB.forEach(b=>b.classList.remove("used","buzz","out"));pzL.forEach(l=>{l.textContent="";l.classList.remove("f")});pzAuto=setTimeout(pzDemo,5000)}
 /* reset each interactive slide when it comes on screen */
-const _show=show;show=function(i){_show(i);const s=slides[cur];if(s===boot)resetBoot();if(s.contains(cs))caseReset();if(s===job)jobReset();if(!s.contains(mp)){pickEl.hidden=true}};
+const _show=show;show=function(i){_show(i);const s=slides[cur];if(s===boot)resetBoot();if(s.contains(cs))caseReset();if(s===job)jobReset();if(s===pzS)pzReset();else clearTimeout(pzAuto);if(!s.contains(mp)){pickEl.hidden=true}};
 
 const start=parseInt(location.hash.slice(1),10);
 show(Number.isFinite(start)&&start>0?start-1:0);
