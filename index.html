@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0d10;--ink:#f6f1e7;--dim:#c9c2b4;--gold:#e8b44a;--otu:#ff8f2e;--u:min(1vh,1vw);
+:root{color-scheme:dark;--bg:#0c0d10;--ink:#f6f1e7;--dim:#c9c2b4;--gold:#e8b44a;--otu:#ff8f2e;--ebc:#6fc3ff;--mj:#ff78aa;--kred:#c8102e;--kgrn:#006b3f;--u:min(1vh,1vw);
   --t1:clamp(40px,calc(var(--u)*12),220px);--t2:clamp(30px,calc(var(--u)*8.2),160px);--big:clamp(64px,calc(var(--u)*25),440px);--b:clamp(17px,calc(var(--u)*3),58px);--ch:clamp(12px,calc(var(--u)*1.5),26px)}
 :root[data-theme=light]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -169,6 +169,27 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
 .slide.on .life path{animation:draw .7s 1s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.life path{stroke-dashoffset:0;animation:none!important}}
 a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:.35em 0;margin:-.35em 0}a.inl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.yr{position:absolute;inset:auto 0 6% 0;text-align:center;font-weight:900;font-stretch:112%;font-size:min(42vw,52svh);line-height:.8;color:transparent;-webkit-text-stroke:2px #e8b44a40;pointer-events:none;z-index:0}
+.slide.on .yr{animation:yrin 1.6s ease-out forwards}@keyframes yrin{from{opacity:0;transform:translateY(6%)}to{opacity:1;transform:none}}
+.sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.sparks i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);opacity:0}
+.slide.on .sparks i{animation:rise2 5s linear infinite}
+.sparks i:nth-child(1){left:6%;animation-delay:0s}.sparks i:nth-child(2){left:15%;animation-delay:1.2s}.sparks i:nth-child(3){left:24%;animation-delay:2.6s}.sparks i:nth-child(4){left:33%;animation-delay:.6s}.sparks i:nth-child(5){left:42%;animation-delay:3.4s}.sparks i:nth-child(6){left:51%;animation-delay:1.8s}.sparks i:nth-child(7){left:60%;animation-delay:4s}.sparks i:nth-child(8){left:69%;animation-delay:.3s}.sparks i:nth-child(9){left:78%;animation-delay:2.2s}.sparks i:nth-child(10){left:87%;animation-delay:3s}.sparks i:nth-child(11){left:94%;animation-delay:1s}.sparks i:nth-child(12){left:47%;animation-delay:4.5s}
+@keyframes rise2{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-95svh)}}
+.goalh{line-height:1}.mil{display:block;font-size:1.5em;background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide.on .mil{animation:shine 3s linear infinite}@keyframes shine{to{background-position:-200% 0}}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,calc(var(--u)*1.6),24px);max-width:900px}
+.goal{display:grid;justify-items:center;text-align:center;gap:.15em;padding:.8em .3em;border-radius:16px;background:#0c0d10cc;border:1px solid #e8b44a55;color:var(--gold)}
+.goal svg{width:clamp(28px,calc(var(--u)*5),70px);height:auto}.goal b{color:#fff;font-weight:900;font-size:.85em}.goal span{font-size:.65em;color:#ffffffb0;font-weight:700}
+.slide.on .goal{animation:pop .4s ease-out backwards}.slide.on .goal:nth-child(2){animation-delay:.15s}.slide.on .goal:nth-child(3){animation-delay:.3s}
+.yk{color:var(--gold);font-weight:900}
+@media (prefers-reduced-motion:reduce){.sparks{display:none}.mil{animation:none!important}}
+.dots i{font-style:normal;opacity:.2}.slide.on .dots i{animation:dot 1.4s infinite}.slide.on .dots i:nth-child(2){animation-delay:.2s}.slide.on .dots i:nth-child(3){animation-delay:.4s}@keyframes dot{0%,60%,100%{opacity:.2}30%{opacity:1}}
+@media (max-aspect-ratio:1/1){.yr{inset:9% 0 auto 0;font-size:40vw;-webkit-text-stroke:1.5px #e8b44a33}.goal{padding:.5em .2em}.goal svg{width:24px}[aria-label="2027"] .links{font-size:.75em;gap:0 .9em}[aria-label="2027"] .links a{min-height:36px}[aria-label="2027"] .c{gap:.75em}[aria-label="2027"] .c>div{gap:.6em!important}}
+/* chapter accents, matched to the cover */
+.ebc .when,.ebc h2 em,.ebc .big,.ebc .stat b{color:var(--ebc)}.ebc .links a{color:var(--ebc)}
+.mj .when,.mj h2 em,.mj .big,.mj .stat b{color:var(--mj)}.mj .links a{color:var(--mj)}
+.otu .links a{color:var(--otu)}
+.otu .frame{box-shadow:0 0 0 3px var(--otu),0 30px 90px #000c}.ebc .frame{box-shadow:0 0 0 3px var(--ebc),0 30px 90px #000c}.mj .frame{box-shadow:0 0 0 3px var(--mj),0 30px 90px #000c}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -225,9 +246,9 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
     <div class="c mid">
       <div class="big r hatsn">3<small>professional hats in 2026.</small></div>
       <div class="hats r">
-        <div class="hat"><div class="hv"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="8" width="60" height="74" rx="5" fill="#1b1d22" stroke="#e8b44a" stroke-width="2"/><g fill="#2a2d34"><rect x="37" y="16" width="46" height="12" rx="2"/><rect x="37" y="33" width="46" height="12" rx="2"/><rect x="37" y="50" width="46" height="12" rx="2"/></g><g class="led"><circle cx="76" cy="22" r="2.6" fill="#5be37d"/><circle cx="76" cy="39" r="2.6" fill="#5be37d"/><circle cx="76" cy="56" r="2.6" fill="#e8b44a"/></g><path d="M101 30l-9 16h7l-4 16 12-20h-7l5-12z" fill="#e8b44a"/><path d="M14 40c4-6 10-6 14 0M14 52c4-6 10-6 14 0" stroke="#6fc3ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><b>Critical environment tech</b><span>Data center power &amp; cooling</span></div>
-        <div class="hat"><div class="hv"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 14l46 18-46 18-46-18z" fill="#e8b44a"/><path d="M34 41v17c0 6 12 12 26 12s26-6 26-12V41L60 51z" fill="#1b1d22" stroke="#e8b44a" stroke-width="2"/><path d="M100 34v22" stroke="#e8b44a" stroke-width="3"/><circle cx="100" cy="59" r="4" fill="#e8b44a"/><g class="gear" transform="translate(22 66)"><circle r="9" fill="none" stroke="#6fc3ff" stroke-width="4" stroke-dasharray="4 3"/><circle r="4" fill="#6fc3ff"/></g></svg></div><b>Engineering student</b><span>Kennesaw State</span></div>
-        <div class="hat"><div class="hv fan"><img src="assets/what-stayed-open.webp" alt=""><img src="assets/aisle.jpg" alt=""><img src="assets/sandwich.jpg" alt=""></div><b>Creator</b><span>Benkum Art · animated YouTube comedy</span></div>
+        <div class="hat"><div class="hv"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="8" width="60" height="74" rx="5" fill="#1b1d22" stroke="#e8b44a" stroke-width="2"/><g fill="#2a2d34"><rect x="37" y="16" width="46" height="12" rx="2"/><rect x="37" y="33" width="46" height="12" rx="2"/><rect x="37" y="50" width="46" height="12" rx="2"/></g><g class="led"><circle cx="76" cy="22" r="2.6" fill="#5be37d"/><circle cx="76" cy="39" r="2.6" fill="#5be37d"/><circle cx="76" cy="56" r="2.6" fill="#e8b44a"/></g><path d="M101 30l-9 16h7l-4 16 12-20h-7l5-12z" fill="#e8b44a"/><path d="M14 40c4-6 10-6 14 0M14 52c4-6 10-6 14 0" stroke="#f6f1e7" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><b>Critical environment tech</b><span>Data center power &amp; cooling</span></div>
+        <div class="hat"><div class="hv"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 14l46 18-46 18-46-18z" fill="#e8b44a"/><path d="M34 41v17c0 6 12 12 26 12s26-6 26-12V41L60 51z" fill="#1b1d22" stroke="#e8b44a" stroke-width="2"/><path d="M100 34v22" stroke="#e8b44a" stroke-width="3"/><circle cx="100" cy="59" r="4" fill="#e8b44a"/><g class="gear" transform="translate(22 66)"><circle r="9" fill="none" stroke="#f6f1e7" stroke-opacity=".7" stroke-width="4" stroke-dasharray="4 3"/><circle r="4" fill="#f6f1e7" fill-opacity=".7"/></g></svg></div><b>Engineering student</b><span>Kennesaw State</span></div>
+        <div class="hat"><div class="hv fan"><img src="assets/what-stayed-open.webp" alt=""><img src="assets/door.jpg" alt=""><img src="assets/sandwich.jpg" alt=""></div><b>Creator</b><span>Benkum Art · animated YouTube comedy</span></div>
       </div>
     </div>
   </section>
@@ -236,7 +257,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
     <div class="c mid split">
       <div class="r" style="display:grid;gap:.5em">
         <div class="when">Case file · January – August</div>
-        <h2>Looking for <em>something.</em></h2>
+        <h2>Looking for <em>something<span class="dots"><i>.</i><i>.</i><i>.</i></span></em></h2>
         <p style="font-size:var(--b);color:#ffffffc0">A hobby. A different direction.</p>
       </div>
       <div class="case r" role="img" aria-label="A magnifying glass searches three clues: tennis predictions, ruled out after 4 videos; then art and animation, found.">
@@ -319,9 +340,9 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
     </div>
   </section>
   <section class="slide otu" data-dur="14" aria-label="There Goes Otubam">
-    <div class="bg"><video class="blur" data-src="assets/aisle.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
+    <div class="bg"><video class="blur" data-src="assets/door.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
     <div class="c mid split">
-      <div class="frame v r"><video data-src="assets/aisle.mp4" poster="assets/aisle.jpg" muted loop playsinline preload="none" aria-label="Clip: Caught Stealing the Aisle Seat"></video></div>
+      <div class="frame v r"><video data-src="assets/door.mp4" poster="assets/door.jpg" muted loop playsinline preload="none" aria-label="Clip: He Shut the Door on the Wrong Guy"></video></div>
       <div class="r" style="display:grid;gap:.9em">
         <div class="when">November 5</div>
         <h2>There Goes <em style="color:var(--otu)">Otubam!</em></h2>
@@ -360,10 +381,10 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
       </div>
     </div>
   </section>
-  <section class="slide" data-dur="12" aria-label="Every Box Checked">
-    <div class="bg"><video data-src="assets/router.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
+  <section class="slide ebc" data-dur="12" aria-label="Every Box Checked">
+    <div class="bg"><video data-src="assets/sparkle.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
     <div class="c mid split flip">
-      <div class="frame v r"><video data-src="assets/router.mp4" poster="assets/router.jpg" muted loop playsinline preload="none" aria-label="Clip: Teo Got the Router Connected"></video></div>
+      <div class="frame v r"><video data-src="assets/sparkle.mp4" poster="assets/sparkle.jpg" muted loop playsinline preload="none" aria-label="Clip: Ari Made the Jacket Sparkle"></video></div>
       <div class="r" style="display:grid;gap:.9em">
         <div class="when">Late November</div>
         <h2>Every Box <em>Checked.</em></h2>
@@ -373,7 +394,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
       </div>
     </div>
   </section>
-  <section class="slide" data-dur="11" aria-label="Mocha and Jaabi">
+  <section class="slide mj" data-dur="11" aria-label="Mocha and Jaabi">
     <div class="bg"><video data-src="assets/sandwich.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
     <div class="c mid split">
       <div class="frame v r"><video data-src="assets/sandwich.mp4" poster="assets/sandwich.jpg" muted loop playsinline preload="none" aria-label="Clip: MOCHA vs the Last Crustless Sandwich"></video></div>
@@ -391,24 +412,35 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
     <div class="c mid split">
       <div class="r"><div class="when">What didn't work, and what worked differently</div><h2>Rebuilt, <em>not patched.</em></h2></div>
       <ul class="list r">
-        <li><b>♥</b><div>Passion first<span><a class="inl" href="https://www.youtube.com/@Otubam">There Goes Otubam! ↗</a></span></div></li>
-        <li><b>↗</b><div>Numbers lagged, so I experimented<span><a class="inl" href="https://www.youtube.com/@mocha_jaabi">Mocha &amp; Jaabi ↗</a> It stuck.</span></div></li>
-        <li><b>⇄</b><div>Out of my lane, on purpose<span><a class="inl" href="https://www.youtube.com/@everyboxchecked">Every Box Checked ↗</a></span></div></li>
+        <li><b>♥</b><div>Passion first<span><a class="inl" style="color:var(--otu)" href="https://www.youtube.com/@Otubam">There Goes Otubam! ↗</a></span></div></li>
+        <li><b>↗</b><div>Numbers lagged, so I experimented<span><a class="inl" style="color:var(--mj)" href="https://www.youtube.com/@mocha_jaabi">Mocha &amp; Jaabi ↗</a> It stuck.</span></div></li>
+        <li><b>⇄</b><div>Out of my lane, on purpose<span><a class="inl" style="color:var(--ebc)" href="https://www.youtube.com/@everyboxchecked">Every Box Checked ↗</a></span></div></li>
         <li><b>→</b><div>Shop before audience<span>Closed my art shop. My own site sells direct.</span></div></li>
       </ul>
     </div>
   </section>
   <section class="slide" data-dur="0" data-hold aria-label="2027">
     <div class="bg quiet"><img class="kb" src="assets/the-shine-holds.webp" alt=""></div>
-    <div class="c mid">
-      <div class="when r">2027</div>
-      <h2 class="r">1,000,000 <em>everything.</em></h2>
-      <div class="r" style="display:grid;gap:.4em"><div class="load" role="progressbar" aria-label="Loading 2027"><i id="load"></i></div><span class="dim" style="font-size:.75em">Loading…</span></div>
-      <q class="r">I'm trying to get to 1 million views, 1 million subs, 1 million everything. Yɛn kɔ.<cite>Kwame Asiedu</cite></q>
-      <nav class="links r" aria-label="Find my work">
+    <div class="yr" aria-hidden="true">2027</div>
+    <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="c mid split">
+      <div class="r" style="display:grid;gap:.8em">
+        <div class="when">Next stop · 2027</div>
+        <h2 class="goalh"><span class="mil">1 Million</span> <em>everything.</em></h2>
+        <div class="goals">
+        <div class="goal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24s8-13 20-13 20 13 20 13-8 13-20 13S4 24 4 24z" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg><b>1 million</b><span>views</span></div>
+        <div class="goal"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8" fill="currentColor"/><path d="M8 42c2-10 9-14 16-14s14 4 16 14z" fill="currentColor"/></svg><b>1 million</b><span>subscribers</span></div>
+        <div class="goal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 13 14 1.5-10.5 9.5 3 14L24 35l-12.5 7 3-14L4 18.5 18 17z" fill="currentColor"/></svg><b>1 million</b><span>everything</span></div>
+      </div>
+      </div>
+      <div class="r" style="display:grid;gap:.8em">
+        <div style="display:grid;gap:.4em"><div class="load" role="progressbar" aria-label="Loading 2027"><i id="load"></i></div><span class="dim" style="font-size:.75em">Loading 2027…</span></div>
+        <q>I'm trying to get to 1 million views, 1 million subs, 1 million everything. <b class="yk">Yɛn kɔ.</b><cite>Kwame Asiedu</cite></q>
+        <nav class="links" aria-label="Find my work">
         <a href="https://benkum.art">benkum.art</a><a href="https://www.youtube.com/@otubam">There Goes Otubam!</a><a href="https://www.youtube.com/@everyboxchecked">Every Box Checked</a><a href="https://www.youtube.com/@mocha_jaabi">Mocha &amp; Jaabi</a><a href="https://www.instagram.com/benkum.art/">Instagram</a><a href="https://linkedin.com/in/kwameasi">LinkedIn</a>
       </nav>
-      <div class="r" style="display:grid;gap:.7em"><button type="button" class="again" id="again">Play my year again ↺</button></div>
+        <button type="button" class="again" id="again">Play my year again ↺</button>
+      </div>
     </div>
   </section>
   <div id="bars" aria-hidden="true"></div>
