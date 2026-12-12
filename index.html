@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Left hand, full year</title>
+<meta name="claude:search" content="A tap-through 2026 year in review for an artist and animator, played full screen like Spotify Wrapped stories: progress bars, auto-advance, looping animation clips, African art and big numbers. Dark gallery look with gold. One slide lets you switch between a news story, a feeling and the finished piece.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kwame Asiedu's 2026: four hats, Benkum Art, There Goes Otubam, Every Box Checked and Mocha & Jaabi.">
+<meta name="theme-color" content="#0c0d10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Left hand, full year: Kwame Asiedu's 2026">
+<meta property="og:description" content="Four hats, an African art series, three animated channels and a movie. Tap through my 2026.">
+<meta property="og:url" content="https://kwameaa-del.github.io/year-in-review-2026/">
+<meta property="og:image" content="https://kwameaa-del.github.io/year-in-review-2026/assets/thumb.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="artifact-thumbnail" href="assets/thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0d10;--ink:#f6f1e7;--dim:#c9c2b4;--gold:#e8b44a;--otu:#ff8f2e;--u:min(1vh,1vw);
+  --t1:clamp(40px,calc(var(--u)*12),220px);--t2:clamp(30px,calc(var(--u)*8.2),160px);--big:clamp(64px,calc(var(--u)*25),440px);--b:clamp(17px,calc(var(--u)*3),58px);--ch:clamp(12px,calc(var(--u)*1.5),26px)}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:400 var(--b)/1.4 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+#player{position:fixed;inset:0;display:grid;place-items:center;background:#000}
+#deck{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+/* a phone-shaped stage on very wide screens would waste a TV, so slides use the whole screen and lay out by shape */
+.slide{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s;display:grid;
+  padding:calc(64px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+.slide.on{opacity:1;visibility:visible}
+.bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.bg>img,.bg>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c0d10e0 0%,#0c0d1066 38%,#0c0d1099 62%,#0c0d10f2 100%)}
+.slide.on .kb{animation:kb 14s ease-out forwards}
+.bg.quiet>img{opacity:.32;filter:saturate(.7)}
+.bg.quiet::after{background:radial-gradient(120% 80% at 50% 40%,#0c0d1099 0%,#0c0d10ee 70%)}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.c{position:relative;z-index:1;align-self:end;width:100%;max-width:min(1400px,88vw);margin:0 auto;display:grid;gap:clamp(14px,calc(var(--u)*3),56px)}
+.c.top{align-self:start}
+.c.mid{align-self:center}
+h1,h2{font-weight:900;font-stretch:115%;line-height:.98;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:var(--t1)}h2{font-size:var(--t2)}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+p{margin:0;max-width:30em;text-wrap:pretty}
+.when{color:var(--gold);font-weight:800;font-size:.78em;letter-spacing:.02em}
+.big{font-weight:900;font-stretch:125%;font-size:var(--big);line-height:.86;color:var(--gold);letter-spacing:-.03em}
+.big small{display:block;font-size:var(--b);font-stretch:100%;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.3;margin-top:.45em;max-width:22em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:clamp(12px,calc(var(--u)*2.4),40px)}
+.stat b{display:block;font-weight:900;font-stretch:118%;font-size:calc(var(--t2)*.92);line-height:1;color:var(--gold)}
+.stat span{display:block;font-size:.74em;color:var(--dim);margin-top:.25em}
+q,blockquote{display:block;margin:0;padding-left:.8em;border-left:3px solid var(--gold);font-size:.9em;max-width:28em;quotes:none}
+cite{display:block;font-style:normal;color:var(--dim);font-size:.78em;margin-top:.3em}
+.dim{color:var(--dim)}
+.list{display:grid;gap:.5em;margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7em;align-items:baseline}
+.list li b{color:var(--gold);font-weight:900;font-stretch:118%}
+.list li span{color:var(--dim);font-size:.8em;display:block}
+/* staggered entrances */
+.slide .r{opacity:0;transform:translateY(22px)}
+.slide.on .r{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.on .r:nth-child(2){animation-delay:.12s}.slide.on .r:nth-child(3){animation-delay:.24s}.slide.on .r:nth-child(4){animation-delay:.36s}.slide.on .r:nth-child(5){animation-delay:.48s}.slide.on .r:nth-child(6){animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+/* wide screens: text beside the picture */
+.split{display:grid;gap:clamp(18px,calc(var(--u)*4),80px);align-items:center}
+.frame{position:relative;z-index:1;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 90px #000c}
+.frame video,.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.frame.v{aspect-ratio:9/16;height:min(58svh,100%);justify-self:center}
+.frame.h{aspect-ratio:16/9;width:100%}
+@media (min-aspect-ratio:1/1){
+  .c{max-width:min(2400px,86vw)}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .split.flip>.frame,.split.flip>.media{order:2}
+  .frame.v{height:min(76svh,820px)}
+  .c{align-self:center}
+}
+@media (max-aspect-ratio:1/1){.frame.v{height:min(42svh,calc(100svh - 470px))}[aria-label="There Goes Otubam"] .frame.v{height:max(150px,min(42svh,calc(100svh - 545px)))}.frame.h{max-height:30svh;width:auto;justify-self:start;max-width:100%}}
+/* art montage */
+.wall{position:absolute;inset:-10%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transform:rotate(-6deg);opacity:.55}
+.wall img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.slide.on .wall{animation:drift 16s linear forwards}
+@keyframes drift{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(-6deg) translateY(-12%)}}
+@media (min-aspect-ratio:1/1){.wall{grid-template-columns:repeat(6,1fr)}}
+/* story tabs */
+a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a.stat:focus-visible span{color:var(--gold)}a.stat:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.pane{font-size:1em;min-height:6.6em}
+.pane[hidden]{display:none}
+.reveal{position:relative;z-index:1;aspect-ratio:3/2;border-radius:10px;overflow:hidden;width:100%;padding:0;border:0;background:#000;cursor:pointer;box-shadow:0 30px 90px #000c}
+.reveal img{width:100%;height:100%;object-fit:cover;transition:filter .9s,transform .9s;filter:blur(16px) brightness(.45);transform:scale(1.1)}
+.reveal[data-s="1"] img{filter:blur(7px) brightness(.7)}
+.reveal[data-s="2"] img{filter:none;transform:none}
+.reveal span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:112%;font-size:calc(var(--t2)*.55);line-height:1.1;text-align:center;padding:1em;transition:opacity .6s}
+.reveal[data-s="2"] span{opacity:0}
+@media (max-aspect-ratio:1/1){.reveal{max-height:30svh}}
+/* closing */
+.load{height:clamp(16px,calc(var(--u)*2.4),36px);border-radius:99px;background:#ffffff14;border:1px solid #ffffff2a;overflow:hidden}
+.load i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--otu));transition:width 3s cubic-bezier(.2,.7,.2,1)}
+.links{display:flex;flex-wrap:wrap;gap:.4em 1.1em;font-weight:800;font-size:.85em}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.again{justify-self:start;font-weight:900;background:var(--gold);color:#111;border:0;border-radius:999px;min-height:52px;padding:.4em 1.4em;cursor:pointer;font-size:.9em}
+.made{font-size:.7em;color:var(--dim)}
+/* Otubam chapter colour */
+.otu .when,.otu .stat b,.otu .big{color:var(--otu)}.otu q{border-color:var(--otu)}
+/* chrome: progress, tap zones, controls */
+#bars{position:absolute;z-index:5;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));display:flex;gap:4px}
+#bars i{flex:1;height:clamp(4px,calc(var(--u)*.45),8px);border-radius:2px;background:#ffffff38;overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:#fff}
+#bars i.done b{width:100%}
+#who{position:absolute;z-index:5;left:max(14px,env(safe-area-inset-left));top:calc(26px + env(safe-area-inset-top));font-size:var(--ch);font-weight:800;display:flex;gap:.5em;align-items:center}
+#who i{width:2.1em;height:2.1em;border-radius:50%;background:url(assets/yet-to-let-go.webp) center/cover;border:2px solid var(--gold)}
+#ctl{position:absolute;z-index:6;right:max(8px,env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));display:flex;gap:2px}
+#ctl button{width:max(44px,calc(var(--ch)*3));height:max(44px,calc(var(--ch)*3));border:0;background:transparent;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+#ctl button:focus-visible,.tabs button:focus-visible,.again:focus-visible,.links a:focus-visible,.reveal:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#ctl svg{width:50%;height:50%;fill:#fff}
+.zone{position:absolute;z-index:2;top:0;bottom:0;border:0;background:transparent;cursor:pointer;padding:0}
+#prev{left:0;width:28%}.zone:focus{outline:none}#next{right:0;width:72%}
+.slide.on a,.slide.on button{pointer-events:auto}
+#hint{position:absolute;z-index:5;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:var(--ch);color:#ffffffa0;transition:opacity .6s;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.slide,.slide .r,.slide.on .r{transition:none;animation:none;opacity:1;transform:none}.slide.on .kb,.slide.on .wall{animation:none}.load i{transition:none}}
+</style>
+</head>
+<body>
+<div id="player">
+<main id="deck" aria-roledescription="story" aria-label="Kwame Asiedu's 2026">
+
+  <section class="slide" data-dur="7" aria-label="Start">
+    <div class="bg"><img class="kb" src="assets/yet-to-let-go.webp" alt=""></div>
+    <div class="c">
+      <div class="when r">Kwame Asiedu · 2026</div>
+      <h1 class="r">Left hand,<br><em>full year.</em></h1>
+      <p class="r">In Akan, <i>benkum</i> means the left hand. It's the hand I create with. Here's everything it made in 2026.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="9" aria-label="Four hats">
+    <div class="bg quiet"><img class="kb" src="assets/second-wind.webp" alt=""></div>
+    <div class="c mid split">
+      <div class="big r">4<small>hats in 2026, all worn at the same time.</small></div>
+      <ul class="list r">
+        <li><b>1</b><div>Critical environment tech<span>Keeping a data center's power and cooling steady</span></div></li>
+        <li><b>2</b><div>Engineering student<span>Kennesaw State</span></div></li>
+        <li><b>3</b><div>Artist<span>Benkum Art, my solo practice</span></div></li>
+        <li><b>4</b><div>Creator<span>Three animated YouTube channels</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="9" aria-label="The false start">
+    <div class="bg quiet"><img class="kb" src="assets/still-turning.webp" alt=""></div>
+    <div class="c mid split">
+      <div class="r">
+        <div class="when">January – August</div>
+        <h2>The <em>false start.</em></h2>
+      </div>
+      <div class="r" style="display:grid;gap:1em">
+        <p>I tried a tennis-prediction channel called CourtsideML: 4 videos on TikTok, Shorts, Reels and Facebook by Aug 22. It wasn't me. About a week in, I deleted the site and every account.</p>
+        <div class="stats"><div class="stat"><b>1 week</b><span>was enough to know it wasn't my work</span></div><div class="stat"><b>Then</b><span>I turned to art and animation, and the year took off</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="7" aria-label="Hackathon">
+    <div class="bg quiet"><img class="kb" src="assets/a-few-grains.webp" alt=""></div>
+    <div class="c mid">
+      <div class="when r">September</div>
+      <h2 class="r">My first public <em>AI build.</em></h2>
+      <p class="r">At the Microsoft Global Hackathon I built an incident-triage assistant in Python with Azure OpenAI. It reads an incident and helps decide what to look at first.</p>
+      <p class="r"><a href="https://github.com/kwameaa-del/incident-triage-assistant">See the code on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="8" aria-label="Benkum Art is born">
+    <div class="bg"><div class="wall" id="wall"></div></div>
+    <div class="c">
+      <div class="when r">September 3</div>
+      <h2 class="r">Benkum Art <em>is born.</em></h2>
+      <p class="r">I create with my hands: sculpture, acrylics, ceramics, leather. 2026 left no time for all of it, so I started digital, a way to put my work out there and let people reach out.</p>
+      <p class="r">After the first piece, I raised the stakes: one real event from each African country, plus how I felt that day.</p>
+      <div class="big r">54<small>countries make Cycle I, all digital. Cycle II may be made by hand. Every cycle, a new kind of art.</small></div>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="0" data-hold aria-label="How one piece is made">
+    <div class="c mid split flip">
+      <button type="button" class="reveal media r" id="reveal" data-s="0" aria-label="Next: the feeling"><img src="assets/yet-to-let-go.webp" alt="Yet to Let Go: hands resting on full, tied sacks in the rain"><span>Seconds to the hand.<br>Time to the day.</span></button>
+      <div class="r" style="display:grid;gap:.8em">
+        <div class="when">How one piece is made · tap through</div>
+        <h2>Yet to <em>Let Go.</em></h2>
+        <div class="tabs" role="tablist" aria-label="Yet to Let Go">
+          <button type="button" role="tab" aria-selected="true" aria-controls="p0" id="t0">1 · The news</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="p1" id="t1">2 · The feeling</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="p2" id="t2">3 · The piece</button>
+        </div>
+        <div class="pane" id="p0" role="tabpanel" aria-labelledby="t0"><p>Early September 2026: as Sudan's pound kept falling, merchants in Omdurman were reported to be holding goods back, afraid they couldn't restock at the same price.</p></div>
+        <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1" hidden><p>"The sack is full and tied. My hand stays on the knot. Outside, the price changes again. My hand is yet to let go."</p></div>
+        <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><p>Hands on the knot of a full, tied sack, rain coming down. Every Benkum piece starts this way: a real day, then a feeling, then the piece.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="8" aria-label="benkum.art goes live">
+    <div class="bg"><img class="kb" src="assets/where-i-remain.webp" alt=""></div>
+    <div class="c">
+      <div class="when r">September 25</div>
+      <h2 class="r"><em>benkum.art</em> goes live.</h2>
+      <p class="r">A home for every piece, each one starting from a real day.</p>
+      <q class="r">Some things become settled before anyone else notices.<cite>The last line of Where I Remain</cite></q>
+      <nav class="links r"><a href="https://benkum.art">Visit benkum.art ↗</a></nav>
+    </div>
+  </section>
+
+  <section class="slide otu" data-dur="14" aria-label="There Goes Otubam">
+    <div class="bg"><video class="blur" data-src="assets/aisle.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
+    <div class="c mid split">
+      <div class="frame v r"><video data-src="assets/aisle.mp4" poster="assets/aisle.jpg" muted loop playsinline preload="none" aria-label="Clip: Caught Stealing the Aisle Seat"></video></div>
+      <div class="r" style="display:grid;gap:.9em">
+        <div class="when">November 5</div>
+        <h2>There Goes <em style="color:var(--otu)">Otubam!</em></h2>
+        <p><b>No dialogue. Not one word, from the very first Short.</b> Otubam tries too hard, Uncle Jabam just watches, and every Short loops back into its first frame.</p>
+        <div class="stats">
+          <a class="stat" href="https://www.youtube.com/shorts/OKuhN6Ipob0"><b>28K+</b><span>views · He Shut the Door on the Wrong Guy ▶</span></a>
+          <a class="stat" href="https://www.youtube.com/shorts/lZAkWAj5RAQ"><b>27K+</b><span>views · Caught Stealing the Aisle Seat ▶</span></a>
+        </div>
+        <p class="dim" style="font-size:.78em">16 days after launch, both broke out at about 20× my usual views.</p>
+        <nav class="links"><a href="https://www.youtube.com/@Otubam">Watch There Goes Otubam! ↗</a></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide otu" data-dur="9" aria-label="Under Cover">
+    <div class="bg"><video data-src="assets/undercover.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
+    <div class="c mid split flip">
+      <div class="frame h r"><video data-src="assets/undercover.mp4" poster="assets/undercover.jpg" muted loop playsinline preload="none" aria-label="Clip from Under Cover"></video></div>
+      <div class="r" style="display:grid;gap:.9em">
+        <div class="when">November – December</div>
+        <h2>Then a <em style="color:var(--otu)">movie.</em></h2>
+        <p><b>Under Cover</b>: Uncle Jabam is the real secret agent. Otubam just wants to look like one. Still not one word of dialogue: two full parts told only through action, faces and the camera.</p>
+        <q>It's no dialogue. It's all animated. That's how it tells a story.<cite>Me</cite></q>
+        <nav class="links"><a href="https://youtu.be/9Y1x0yPvI3E">Watch Part 1 ↗</a></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="8" aria-label="Qualified">
+    <div class="bg quiet"><img class="kb" src="assets/steady-without-me.webp" alt=""></div>
+    <div class="c mid split">
+      <div class="big r">2<small>qualifications earned at work, alongside everything else here.</small></div>
+      <ul class="list r">
+        <li><b>Feb</b><div>CEQ1<span>The first one, early in the year.</span></div></li>
+        <li><b>Nov</b><div>QEW1, Qualified Electrical Worker, Level 1<span>It took longer than I planned. I kept going until it was mine.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="12" aria-label="Every Box Checked">
+    <div class="bg"><video data-src="assets/router.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
+    <div class="c mid split flip">
+      <div class="frame v r"><video data-src="assets/router.mp4" poster="assets/router.jpg" muted loop playsinline preload="none" aria-label="Clip: Teo Got the Router Connected"></video></div>
+      <div class="r" style="display:grid;gap:.9em">
+        <div class="when">Late November</div>
+        <h2>Every Box <em>Checked.</em></h2>
+        <p>A town where every rule is followed exactly, and someone always finds the technicality.</p>
+        <div class="stats"><div class="stat"><b>21,371</b><span>views in its first full week</span></div><div class="stat"><b>59.8%</b><span>stayed to watch Teo Got the Router Connected</span></div></div>
+        <nav class="links"><a href="https://www.youtube.com/@everyboxchecked">Watch Every Box Checked ↗</a></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="11" aria-label="Mocha and Jaabi">
+    <div class="bg"><video data-src="assets/sandwich.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
+    <div class="c mid split">
+      <div class="frame v r"><video data-src="assets/sandwich.mp4" poster="assets/sandwich.jpg" muted loop playsinline preload="none" aria-label="Clip: MOCHA vs the Last Crustless Sandwich"></video></div>
+      <div class="r" style="display:grid;gap:.9em">
+        <div class="when">December</div>
+        <h2>Mocha <em>&amp; Jaabi.</em></h2>
+        <p>Two cats, a game-show scoreboard, and a food rule Mocha always outsmarts.</p>
+        <div class="stats"><div class="stat"><b>3,031</b><span>views in its first 23 hours</span></div><div class="stat"><b>103%</b><span>average viewed: people watched it twice</span></div></div>
+        <nav class="links"><a href="https://www.youtube.com/@mocha_jaabi">Watch Mocha &amp; Jaabi ↗</a></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="12" aria-label="Rebuilt, not patched">
+    <div class="bg quiet"><img class="kb" src="assets/no-fixed-point.webp" alt=""></div>
+    <div class="c mid split">
+      <div class="r"><div class="when">What didn't work, and what worked differently</div><h2>Rebuilt, <em>not patched.</em></h2></div>
+      <ul class="list r">
+        <li><b>×</b><div>A piece that didn't fit<span>The Ethiopia concept never matched its story. I retired it.</span></div></li>
+        <li><b>7+</b><div>Versions of Steady Without Me<span>Then I dropped the core idea and rebuilt it from scratch.</span></div></li>
+        <li><b>⏸</b><div>Shorts I shelved<span>If a story failed my own checklist, it didn't ship, however far along it was.</span></div></li>
+        <li><b>↺</b><div>Views, no follows<span>I tested the packaging one change at a time, never the art.</span></div></li>
+        <li><b>→</b><div>Shop before audience<span>Backwards. I closed the shop and built the audience first.</span></div></li>
+        <li><b>✓</b><div>An experiment that stuck<span>Mocha &amp; Jaabi began as a test of a new style. It became a channel.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-dur="0" data-hold aria-label="2027">
+    <div class="bg quiet"><img class="kb" src="assets/the-shine-holds.webp" alt=""></div>
+    <div class="c mid">
+      <div class="when r">2027</div>
+      <h2 class="r">1,000,000 <em>everything.</em></h2>
+      <div class="r" style="display:grid;gap:.4em"><div class="load" role="progressbar" aria-label="Loading 2027"><i id="load"></i></div><span class="dim" style="font-size:.75em">Loading…</span></div>
+      <q class="r">I'm trying to get to 1 million views, 1 million subs, 1 million everything.<cite>Me, 2026</cite></q>
+      <nav class="links r" aria-label="Find my work">
+        <a href="https://benkum.art">benkum.art</a><a href="https://www.youtube.com/@otubam">There Goes Otubam!</a><a href="https://www.youtube.com/@everyboxchecked">Every Box Checked</a><a href="https://www.youtube.com/@mocha_jaabi">Mocha &amp; Jaabi</a><a href="https://www.instagram.com/benkum.art/">Instagram</a><a href="https://linkedin.com/in/kwameasi">LinkedIn</a>
+      </nav>
+      <div class="r" style="display:grid;gap:.7em"><button type="button" class="again" id="again">Play my year again ↺</button>
+      <p class="made">Every Short I make loops back to its start, so this does too. Made with AI tools: the ideas, the taste and the final say are mine. Yɛn kɔ.</p></div>
+    </div>
+  </section>
+
+  <div id="bars" aria-hidden="true"></div>
+  <div id="who" aria-hidden="true"><i></i>Kwame · 2026</div>
+  <div id="ctl">
+    <button type="button" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="ppi" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+  </div>
+  <button type="button" class="zone" id="prev" aria-label="Previous"></button>
+  <button type="button" class="zone" id="next" aria-label="Next"></button>
+  <div id="hint">Tap to go on · hold to pause · ← → keys work too</div>
+</main>
+</div>
+
+<script>
+{
+const PIECES=["yet-to-let-go","bound-to-outlast","wonder-dread","no-fixed-point","her-hands-go-first","the-shine-holds","still-turning","where-i-remain","steady-without-me","a-few-grains","second-wind","already-landed"];
+document.getElementById("wall").innerHTML=[...PIECES,...PIECES].map(s=>`<img src="assets/${s}.webp" alt="" loading="lazy">`).join("");
+
+const slides=[...document.querySelectorAll(".slide")],bars=document.getElementById("bars"),deck=document.getElementById("deck");
+bars.innerHTML=slides.map(()=>"<i><b></b></i>").join("");
+const bl=[...bars.children];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=-1,t0=0,elapsed=0,paused=false,raf=0;
+
+function vids(s){return [...s.querySelectorAll("video")]}
+function show(i){
+  i=(i+slides.length)%slides.length;
+  if(cur>=0){slides[cur].classList.remove("on");vids(slides[cur]).forEach(v=>v.pause())}
+  cur=i;const s=slides[i];s.classList.add("on");
+  vids(s).forEach(v=>{if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})});
+  const nx=slides[(i+1)%slides.length];vids(nx).forEach(v=>{if(!v.src){v.src=v.dataset.src;v.preload="auto"}});
+  bl.forEach((b,k)=>{b.classList.toggle("done",k<i);b.firstChild.style.width=k<i?"100%":"0"});
+  elapsed=0;t0=performance.now();
+  if(s.querySelector("#load"))setTimeout(()=>{document.getElementById("load").style.width="9%"},400);
+  else{const l=document.getElementById("load");l.style.width="0"}
+  try{history.replaceState(null,"","#"+(i+1))}catch(e){}
+  if(i>0)document.getElementById("hint").style.opacity="0";
+}
+function dur(s){return +s.dataset.dur*1000}
+function tick(now){
+  const s=slides[cur],d=dur(s);
+  if(!paused&&d>0){elapsed+=now-t0;const f=Math.min(1,elapsed/d);bl[cur].firstChild.style.width=(f*100)+"%";if(f>=1&&cur<slides.length-1)show(cur+1)}
+  else if(d===0)bl[cur].firstChild.style.width="100%";
+  t0=now;raf=requestAnimationFrame(tick);
+}
+function setPause(p){paused=p;document.getElementById("ppi").setAttribute("d",p?"M7 5l12 7-12 7z":"M6 5h4v14H6zM14 5h4v14h-4z");document.getElementById("pp").setAttribute("aria-label",p?"Play":"Pause");
+  vids(slides[cur]).forEach(v=>p?v.pause():v.play().catch(()=>{}))}
+
+document.getElementById("next").addEventListener("click",()=>show(cur+1));
+document.getElementById("prev").addEventListener("click",()=>show(cur-1));
+document.getElementById("pp").addEventListener("click",()=>setPause(!paused));
+document.getElementById("again").addEventListener("click",()=>show(0));
+
+/* hold anywhere to pause, like stories */
+let holdT=0,held=false;
+deck.addEventListener("pointerdown",e=>{if(e.target.closest("a,#ctl,.tabs,.reveal,.again"))return;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
+const up=()=>{clearTimeout(holdT);if(held){held=false;setPause(false)}};
+deck.addEventListener("pointerup",up);deck.addEventListener("pointercancel",up);
+deck.addEventListener("click",e=>{if(held)e.stopPropagation()},true);
+/* swipe */
+let sx=0,sy=0;
+deck.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+deck.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1))}},{passive:true});
+/* keys and TV remotes */
+addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest('[role=tab]')&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))return;
+  if(["ArrowRight","ArrowDown","PageDown","MediaTrackNext"].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(["ArrowLeft","ArrowUp","PageUp","MediaTrackPrevious"].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if((e.key===" "||e.key==="k"||e.key==="MediaPlayPause")&&!(e.target.tagName==="BUTTON"&&e.target.id!=="pp")){e.preventDefault();setPause(!paused)}
+  else if(e.key==="Home"){show(0)}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)setPause(true)});
+
+/* the three-step story */
+const tabs=[...document.querySelectorAll('[role=tab]')],rv=document.getElementById("reveal");
+function pick(i){tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);document.getElementById(t.getAttribute("aria-controls")).hidden=k!==i});rv.dataset.s=i;rv.setAttribute("aria-label",["Next: the feeling","Reveal the piece","Start again from the news"][i]);rv.title=rv.getAttribute("aria-label")}
+tabs.forEach((t,i)=>{t.addEventListener("click",e=>{e.stopPropagation();pick(i)});t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(i+(e.key==="ArrowRight"?1:2))%3;pick(n);tabs[n].focus()}})});
+rv.addEventListener("click",e=>{e.stopPropagation();pick((+rv.dataset.s+1)%3)});
+document.querySelectorAll(".slide a,.again").forEach(a=>a.addEventListener("click",e=>e.stopPropagation()));
+
+const start=parseInt(location.hash.slice(1),10);
+show(Number.isFinite(start)&&start>0?start-1:0);
+if(reduce)setPause(true);
+raf=requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
