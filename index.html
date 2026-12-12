@@ -124,6 +124,45 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
 .terms .ex{background:#ffffff22;color:#fff;border:1px dashed #ffffff66}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:.66em;font-weight:700;padding:.35em .8em;border-radius:999px;background:#ffffff14;border:1px solid #ffffff2a}.chips .k{background:#e8b44a26;border-color:var(--gold);color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.terms div{transform:none!important;animation:none!important}}
+.case{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,calc(var(--u)*1.6),24px);padding:clamp(14px,calc(var(--u)*2.4),36px) clamp(10px,calc(var(--u)*2),30px);border-radius:14px;background:repeating-linear-gradient(0deg,#2a2218 0 2px,#2f2619 2px 6px);border:1px solid #e8b44a44;box-shadow:inset 0 0 60px #000a}
+.clue{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:.3em;padding:1.1em .4em 1.6em;background:#f2e8d2;color:#2a2218;border-radius:6px;box-shadow:0 8px 20px #0009;transform:rotate(var(--r,0deg))}
+.clue:nth-child(1){--r:-3deg}.clue:nth-child(2){--r:2deg}.clue:nth-child(3){--r:-1.5deg}
+.clue::before{content:"";position:absolute;top:-7px;width:14px;height:14px;border-radius:50%;background:#ff5a4e;box-shadow:0 2px 4px #0008}
+.clue svg{width:clamp(44px,calc(var(--u)*8),110px);height:auto}.clue b{font-size:.7em;font-weight:900;line-height:1.1}.clue span{font-size:.58em;opacity:.7;font-weight:700}
+.stamp{position:absolute;bottom:-.7em;font-style:normal;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:.72em;padding:.15em .5em;border:3px solid #1f9d55;color:#1f9d55;border-radius:6px;background:#f2e8d2e6;transform:rotate(-14deg) scale(2.4);opacity:0}
+.stamp.red{border-color:#d63a2f;color:#d63a2f}
+.lens{position:absolute;width:clamp(70px,calc(var(--u)*13),190px);left:0;top:50%;transform:translate(-30%,-55%);pointer-events:none;filter:drop-shadow(0 10px 18px #000c);z-index:2}
+.slide.on .lens{animation:scan 3.4s cubic-bezier(.45,0,.3,1) forwards}
+@keyframes scan{0%{left:-4%;top:50%}22%{left:4%;top:45%}40%{left:4%;top:45%}62%{left:38%;top:45%}74%{left:38%;top:45%}100%{left:80%;top:-4%}}
+.slide.on .clue.no .stamp{animation:stamp .25s 1.2s ease-out forwards}.slide.on .clue:nth-child(2) .stamp{animation:stamp .25s 2.4s ease-out forwards}.slide.on .clue:nth-child(3) .stamp{animation:stamp .25s 3.3s ease-out forwards}
+.slide.on .clue.no{animation:dim .4s 1.5s forwards}
+@keyframes stamp{to{opacity:1;transform:rotate(-14deg) scale(1)}}@keyframes dim{to{filter:grayscale(1) brightness(.75)}}
+@media (prefers-reduced-motion:reduce){.lens{animation:none!important;left:80%;top:-4%}.stamp{animation:none!important;opacity:1;transform:rotate(-14deg)}}
+.kente{position:absolute;left:0;right:0;height:clamp(6px,calc(var(--u)*.9),14px);z-index:1;background:repeating-linear-gradient(90deg,#c8102e 0 28px,#fcd116 28px 56px,#006b3f 56px 84px,#111 84px 92px,#fcd116 92px 100px,#111 100px 108px)}.kente.top{bottom:0}
+.meds{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.med{display:grid;justify-items:center;gap:2px;width:clamp(50px,calc(var(--u)*8),110px);padding:.45em .2em;border-radius:12px;background:#0c0d10cc;border:1px solid #ffffff26;opacity:0}
+.med svg{width:62%;height:auto}.med span{font-size:.56em;font-weight:800}
+.med.go{background:none;border:0;width:auto}.med.go b{font-size:1.4em;color:var(--gold)}
+.med.dig{border:2px solid #006b3f;background:#006b3f33}
+.slide.on .med{animation:pop .35s ease-out forwards}
+.slide.on .med:nth-child(1){animation-delay:.3s}.slide.on .med:nth-child(2){animation-delay:.45s}.slide.on .med:nth-child(3){animation-delay:.6s}.slide.on .med:nth-child(4){animation-delay:.75s}.slide.on .med:nth-child(5){animation-delay:.9s}.slide.on .med:nth-child(6){animation-delay:1.2s}.slide.on .med:nth-child(7){animation-delay:1.4s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.map{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:420px}
+.map i{aspect-ratio:1;border-radius:3px;background:#ffffff1c;transition:background .2s}
+.slide.on .map i{animation:fillc .3s forwards}
+.slide.on .map i:nth-child(3n+1){--c:#c8102e}.slide.on .map i:nth-child(3n+2){--c:#fcd116}.slide.on .map i:nth-child(3n){--c:#006b3f}
+@keyframes fillc{to{background:var(--c)}}
+.browser{display:block;border-radius:12px;overflow:hidden;background:#111;border:1px solid #ffffff33;box-shadow:0 30px 90px #000c;text-decoration:none}
+.bbar{display:flex;align-items:center;gap:6px;padding:.5em .8em;background:#1c1d22;font-size:.7em;color:#ffffffb0}.bbar i{width:9px;height:9px;border-radius:50%;background:#ffffff33}.bbar span{margin-left:.6em;padding:.15em .8em;border-radius:99px;background:#0c0d10;color:#fff;font-weight:700}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;background:#f2e8d2}
+.bgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;opacity:0}
+.slide.on .bgrid img{animation:pop .4s ease-out forwards}.slide.on .bgrid img:nth-child(2){animation-delay:.15s}.slide.on .bgrid img:nth-child(3){animation-delay:.3s}.slide.on .bgrid img:nth-child(4){animation-delay:.45s}.slide.on .bgrid img:nth-child(5){animation-delay:.6s}.slide.on .bgrid img:nth-child(6){animation-delay:.75s}
+.clip{background:#f2e8d2;color:#222;padding:.7em .9em;border-radius:2px;font-family:Georgia,"Times New Roman",serif;transform:rotate(-1deg);box-shadow:0 10px 24px #0009;clip-path:polygon(0 3%,4% 0,12% 2%,22% 0,35% 3%,48% 0,60% 2%,74% 0,86% 3%,100% 0,98% 50%,100% 100%,88% 97%,72% 100%,58% 97%,44% 100%,30% 97%,16% 100%,0 98%,2% 50%)}
+.clip small{display:block;font:800 .6em/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#c8102e;border-bottom:1px solid #2224;padding-bottom:.3em;margin-bottom:.3em}.clip p{font-size:.95em;line-height:1.3;margin:0}
+.feel{display:flex;gap:.6em;align-items:center;padding:.7em .9em;border-radius:14px;border:2px solid var(--gold);background:#e8b44a1f}.feel span{font-size:1.6em;color:#c8102e}.feel p{margin:0}
+.tabs button b{font-weight:400;margin-right:.2em}
+@media (max-aspect-ratio:1/1){.map{grid-template-columns:repeat(18,1fr);gap:3px;max-width:none}.bgrid img{aspect-ratio:1}}
+@media (prefers-reduced-motion:reduce){.med,.bgrid img{opacity:1!important;animation:none!important}.map i{animation:none!important;background:var(--gold)!important}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -186,18 +225,19 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
       </div>
     </div>
   </section>
-  <section class="slide" data-dur="7" aria-label="Looking for something">
+  <section class="slide" data-dur="9" aria-label="Looking for something">
     <div class="bg quiet"><img class="kb" src="assets/still-turning.webp" alt=""></div>
     <div class="c mid split">
-      <div class="r">
-        <div class="when">January – August</div>
+      <div class="r" style="display:grid;gap:.5em">
+        <div class="when">Case file · January – August</div>
         <h2>Looking for <em>something.</em></h2>
+        <p style="font-size:var(--b);color:#ffffffc0">A hobby. A different direction.</p>
       </div>
-      <div class="pivot r">
-        <p style="font-weight:500;font-stretch:100%;font-size:var(--b)">I was looking for a hobby, a different direction. That led me to:</p>
-        <div class="no"><s>Tennis predictions</s><span>4 videos in, I moved on.</span></div>
-        <div class="arrow" aria-hidden="true">↓</div>
-        <div class="yes">Art. <em>Animation.</em><span>And the year took off.</span></div>
+      <div class="case r" role="img" aria-label="A magnifying glass searches three clues: tennis predictions, ruled out after 4 videos; then art and animation, found.">
+        <div class="clue no"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#c9e04a"/><path d="M14 18c10 6 10 22 0 28M50 18c-10 6-10 22 0 28" stroke="#fff" stroke-width="3.5" fill="none"/></svg><b>Tennis predictions</b><span>4 videos</span><i class="stamp red">Not it</i></div>
+        <div class="clue yes"><svg viewBox="0 0 64 64"><path d="M32 8C18 8 8 18 8 31c0 12 9 19 17 19 4 0 5-3 5-5 0-3 3-5 6-5h6c8 0 14-6 14-14C56 16 45 8 32 8z" fill="#e8b44a"/><circle cx="20" cy="28" r="4" fill="#ff5a4e"/><circle cx="30" cy="19" r="4" fill="#6fc3ff"/><circle cx="43" cy="22" r="4" fill="#5be37d"/></svg><b>Art</b><span>Benkum Art</span><i class="stamp">Found</i></div>
+        <div class="clue yes"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="6" fill="#ff8f2e"/><path d="M27 25v16l13-8z" fill="#111"/><path d="M14 12l8 4M50 12l-8 4" stroke="#ff8f2e" stroke-width="3" stroke-linecap="round"/></svg><b>Animation</b><span>YouTube comedy</span><i class="stamp">Found</i></div>
+        <svg class="lens" viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="#ffffff14" stroke="#e8b44a" stroke-width="7"/><circle cx="40" cy="40" r="22" fill="none" stroke="#ffffff30" stroke-width="2"/><path d="M61 61l26 26" stroke="#e8b44a" stroke-width="11" stroke-linecap="round"/><path d="M30 26a16 16 0 0 1 14-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>
       </div>
     </div>
   </section>
@@ -220,16 +260,23 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
       </div>
     </div>
   </section>
-  <section class="slide" data-dur="8" aria-label="Benkum Art is born">
+  <section class="slide" data-dur="10" aria-label="Benkum Art is born">
     <div class="bg"><div class="wall" id="wall"></div></div>
-    <div class="c">
-      <div class="when r">September 3</div>
-      <h2 class="r">Benkum Art <em>is born.</em></h2>
-      <p class="r">I make things by hand: sculpture, ceramics, leather. In 2026 I started digital, and one piece became a mission.</p>
-      <div class="big r">54<small>countries, one real day each. That's Cycle I. Cycle II? Who knows. I already surprised myself.</small></div>
+    <div class="kente top" aria-hidden="true"></div>
+    <div class="c mid split">
+      <div class="r" style="display:grid;gap:.7em">
+        <div class="when">September 3</div>
+        <h2>Benkum Art <em>is born.</em></h2>
+        <div class="meds" role="img" aria-label="By hand: painting, drawing, sculpture, ceramics, leather. Then digital."><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6l12 12-16 16-12-12z" fill="#fcd116"/><path d="M14 22l12 12c-4 6-12 8-18 8 0-6 2-14 6-20z" fill="#c8102e"/></svg><span>Paint</span></div><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l4-12L32 8l8 8-20 20z" fill="#fcd116"/><path d="M8 40l4-12 8 8z" fill="#f2e8d2"/><circle cx="9" cy="39" r="2" fill="#111"/></svg><span>Draw</span></div><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-6 0-10 5-10 11 0 4 2 7 5 9l-3 16h16l-3-16c3-2 5-5 5-9 0-6-4-11-10-11z" fill="#d9a066"/></svg><span>Sculpt</span></div><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8h16v4c0 4 8 8 8 18 0 8-7 12-16 12S8 38 8 30c0-10 8-14 8-18z" fill="#c8102e"/><path d="M10 28h28" stroke="#fcd116" stroke-width="3"/></svg><span>Ceramics</span></div><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="24" rx="5" fill="#8b4a22"/><path d="M18 14v-4h12v4" stroke="#8b4a22" stroke-width="4" fill="none"/><path d="M12 24h24" stroke="#fcd116" stroke-width="2" stroke-dasharray="3 3"/></svg><span>Leather</span></div><div class="med go"><b>→</b></div><div class="med dig"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="26" rx="3" fill="#006b3f"/><path d="M14 30l8-10 6 7 4-4 6 7z" fill="#fcd116"/><rect x="18" y="37" width="12" height="3" fill="#006b3f"/></svg><span>Digital</span></div></div>
+      </div>
+      <div class="r" style="display:grid;gap:.6em">
+        <div class="map" role="img" aria-label="54 squares, one for each African country"><i style="animation-delay:0.60s"></i><i style="animation-delay:0.64s"></i><i style="animation-delay:0.67s"></i><i style="animation-delay:0.70s"></i><i style="animation-delay:0.74s"></i><i style="animation-delay:0.78s"></i><i style="animation-delay:0.81s"></i><i style="animation-delay:0.84s"></i><i style="animation-delay:0.88s"></i><i style="animation-delay:0.92s"></i><i style="animation-delay:0.95s"></i><i style="animation-delay:0.98s"></i><i style="animation-delay:1.02s"></i><i style="animation-delay:1.06s"></i><i style="animation-delay:1.09s"></i><i style="animation-delay:1.12s"></i><i style="animation-delay:1.16s"></i><i style="animation-delay:1.20s"></i><i style="animation-delay:1.23s"></i><i style="animation-delay:1.27s"></i><i style="animation-delay:1.30s"></i><i style="animation-delay:1.33s"></i><i style="animation-delay:1.37s"></i><i style="animation-delay:1.41s"></i><i style="animation-delay:1.44s"></i><i style="animation-delay:1.48s"></i><i style="animation-delay:1.51s"></i><i style="animation-delay:1.54s"></i><i style="animation-delay:1.58s"></i><i style="animation-delay:1.62s"></i><i style="animation-delay:1.65s"></i><i style="animation-delay:1.69s"></i><i style="animation-delay:1.72s"></i><i style="animation-delay:1.75s"></i><i style="animation-delay:1.79s"></i><i style="animation-delay:1.83s"></i><i style="animation-delay:1.86s"></i><i style="animation-delay:1.90s"></i><i style="animation-delay:1.93s"></i><i style="animation-delay:1.97s"></i><i style="animation-delay:2.00s"></i><i style="animation-delay:2.04s"></i><i style="animation-delay:2.07s"></i><i style="animation-delay:2.10s"></i><i style="animation-delay:2.14s"></i><i style="animation-delay:2.18s"></i><i style="animation-delay:2.21s"></i><i style="animation-delay:2.25s"></i><i style="animation-delay:2.28s"></i><i style="animation-delay:2.31s"></i><i style="animation-delay:2.35s"></i><i style="animation-delay:2.39s"></i><i style="animation-delay:2.42s"></i><i style="animation-delay:2.46s"></i></div>
+        <div class="big" style="font-size:calc(var(--big)*.6)">54<small>countries, one real day each. That's Cycle I. Cycle II? Who knows. I already surprised myself.</small></div>
+      </div>
     </div>
   </section>
   <section class="slide" data-dur="0" data-hold aria-label="How one piece is made">
+    <div class="kente top" aria-hidden="true"></div>
     <div class="c mid split flip">
       <div class="media miy r">
         <button type="button" class="reveal" id="reveal" data-s="0" aria-label="Next: the feeling"><img src="assets/what-stayed-open.webp" alt="What Stayed Open: a woman at a shelf, her hand resting on an open book beside a closed one"><span>One real day.<br>One feeling.</span></button>
@@ -239,23 +286,30 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
         <div class="when">How one piece is made · tap through</div>
         <h2>What Stayed <em>Open.</em></h2>
         <div class="tabs" role="tablist" aria-label="What Stayed Open">
-          <button type="button" role="tab" aria-selected="true" aria-controls="p0" id="t0">1 · The news</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="p1" id="t1">2 · The feeling</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="p2" id="t2">3 · The film</button>
+          <button type="button" role="tab" aria-selected="true" aria-controls="p0" id="t0"><b aria-hidden="true">📰</b> The news</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="p1" id="t1"><b aria-hidden="true">♥</b> The feeling</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="p2" id="t2"><b aria-hidden="true">▶</b> The film</button>
         </div>
-        <div class="pane" id="p0" role="tabpanel" aria-labelledby="t0"><p>Sept 23, 2026: a young baker in Namibia spends part of her student loan on baking classes.</p></div>
-        <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1" hidden><p>Two books. One plan she set aside. One she keeps opening.</p></div>
+        <div class="pane" id="p0" role="tabpanel" aria-labelledby="t0"><div class="clip"><small>The news · Sept 23, 2026 · Namibia</small><p>A young baker spends part of her student loan on baking classes.</p></div></div>
+        <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1" hidden><div class="feel"><span aria-hidden="true">♥</span><p>Two books. One plan she set aside. One she keeps opening.</p></div></div>
         <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><p>One minute: how a piece becomes yours.</p><p class="dim" style="font-size:.72em">Illustrative story. <a href="https://benkum.art/cycle-i/make-it-yours/">More on benkum.art ↗</a></p></div>
       </div>
     </div>
   </section>
   <section class="slide" data-dur="8" aria-label="benkum.art goes live">
-    <div class="bg"><img class="kb" src="assets/where-i-remain.webp" alt=""></div>
-    <div class="c">
-      <div class="when r">September 25</div>
-      <h2 class="r"><em>benkum.art</em> goes live.</h2>
-      <q class="r">Some things become settled before anyone else notices.<cite>The last line of Where I Remain</cite></q>
-      <nav class="links r"><a href="https://benkum.art">Visit benkum.art ↗</a></nav>
+    <div class="bg quiet"><img class="kb" src="assets/where-i-remain.webp" alt=""></div>
+    <div class="kente top" aria-hidden="true"></div>
+    <div class="c mid split">
+      <div class="r" style="display:grid;gap:.7em">
+        <div class="when">September 25</div>
+        <h2><em>benkum.art</em> goes live.</h2>
+        <p style="font-size:var(--b);color:#ffffffc0">A home for every piece.</p>
+        <nav class="links"><a href="https://benkum.art">Visit benkum.art ↗</a></nav>
+      </div>
+      <a class="browser r" href="https://benkum.art" aria-label="benkum.art, a gallery of the pieces">
+        <div class="bbar"><i></i><i></i><i></i><span>benkum.art</span></div>
+        <div class="bgrid"><img src="assets/where-i-remain.webp" alt=""><img src="assets/what-stayed-open.webp" alt=""><img src="assets/still-turning.webp" alt=""><img src="assets/her-hands-go-first.webp" alt=""><img src="assets/the-shine-holds.webp" alt=""><img src="assets/already-landed.webp" alt=""></div>
+      </a>
     </div>
   </section>
   <section class="slide otu" data-dur="14" aria-label="There Goes Otubam">
@@ -279,7 +333,6 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
         <div class="badge"><b>CEQ1</b><span>Critical Environment Qualification, Level 1</span><i>First quarter of 2026</i></div>
         <div class="badge"><b>QEW1</b><span>Qualified Electrical Worker, Level 1</span><i>Fourth quarter of 2026</i></div>
       </div>
-      <p class="r dim" style="font-size:.8em">QEW1 took longer than I planned. I kept going until it was mine.</p>
     </div>
   </section>
   <section class="slide" data-dur="9" aria-label="Kennesaw State">
