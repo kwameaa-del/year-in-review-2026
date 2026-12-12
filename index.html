@@ -5,11 +5,11 @@
 <title>Left hand, full year</title>
 <meta name="claude:search" content="A tap-through 2026 year in review for an artist and animator, played full screen like Spotify Wrapped stories: progress bars, auto-advance, looping animation clips, African art and big numbers. Dark gallery look with gold. One slide lets you switch between a news story, a feeling and the finished piece.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Kwame Asiedu's 2026: four hats, Benkum Art, There Goes Otubam, Every Box Checked and Mocha & Jaabi.">
+<meta name="description" content="Kwame Asiedu's 2026: three professional hats, Benkum Art, There Goes Otubam, Every Box Checked and Mocha & Jaabi.">
 <meta name="theme-color" content="#0c0d10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Left hand, full year: Kwame Asiedu's 2026">
-<meta property="og:description" content="Four hats, an African art series, three animated channels and a movie. Tap through my 2026.">
+<meta property="og:description" content="Three professional hats, an African art series, animated comedy and a movie. Tap through my 2026.">
 <meta property="og:url" content="https://kwameaa-del.github.io/year-in-review-2026/">
 <meta property="og:image" content="https://kwameaa-del.github.io/year-in-review-2026/assets/thumb.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -104,6 +104,18 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
 @media (prefers-reduced-motion:reduce){.tl{opacity:1!important;animation:none!important}}
 .big.ach{font-size:calc(var(--big)*.62)}.otu .big.ach{color:var(--otu)}
 .premiere{display:inline-grid;justify-self:start;gap:.15em;padding:.7em 1.2em;border:2px solid var(--otu);border-radius:16px;background:#0c0d10cc}.premiere span{font-size:.75em;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--otu)}.premiere b{font-size:calc(var(--big)*.55);font-weight:900;font-stretch:112%;line-height:1}.premiere i{font-style:normal;font-size:.75em;color:#ffffffb0}
+.hatsn{font-size:calc(var(--big)*.7)}
+.hats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,calc(var(--u)*2.4),40px)}
+.hat{display:grid;gap:.3em;align-content:start}.hat b{font-weight:900;font-stretch:108%;font-size:1.05em;line-height:1.1}.hat span{font-size:.75em;color:#ffffffb0}
+.hv{aspect-ratio:4/3;border-radius:16px;background:radial-gradient(circle at 50% 30%,#e8b44a22,#0c0d10dd 70%);border:1px solid #ffffff22;display:grid;place-items:center;overflow:hidden;margin-bottom:.3em}
+.hv svg{width:78%;height:78%}
+.slide.on .led circle{animation:blink 1.2s steps(2) infinite}.slide.on .led circle:nth-child(2){animation-delay:.4s}.slide.on .led circle:nth-child(3){animation-delay:.8s}
+@keyframes blink{50%{opacity:.25}}
+.slide.on .gear{animation:spin 6s linear infinite}@keyframes spin{to{transform:translate(22px,66px) rotate(360deg)}}.gear{transform-box:view-box}
+.fan{position:relative}.fan img{position:absolute;width:38%;aspect-ratio:9/14;object-fit:cover;border-radius:8px;border:2px solid #fff;box-shadow:0 10px 30px #000a}
+.fan img:nth-child(1){transform:rotate(-12deg) translateX(-70%);border-color:var(--gold)}.fan img:nth-child(2){transform:translateY(-4%);z-index:1;border-color:var(--otu)}.fan img:nth-child(3){transform:rotate(12deg) translateX(70%)}
+@media (max-aspect-ratio:1/1){.hats{grid-template-columns:1fr;gap:12px}.hat{grid-template-columns:min(38vw,19svh) 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center}.hat .hv{grid-row:1/3;margin:0}.hat b{align-self:end}.hat span{align-self:start}}
+@media (prefers-reduced-motion:reduce){.led circle,.gear{animation:none!important}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -155,16 +167,15 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
       <p class="r"><i>Benkum</i> means left hand in Akan. Here's what mine made in 2026.</p>
     </div>
   </section>
-  <section class="slide" data-dur="9" aria-label="Four hats">
+  <section class="slide" data-dur="9" aria-label="Three professional hats">
     <div class="bg quiet"><img class="kb" src="assets/second-wind.webp" alt=""></div>
-    <div class="c mid split">
-      <div class="big r">4<small>hats in 2026.</small></div>
-      <ul class="list r">
-        <li><b>1</b><div>Critical environment tech<span>Data center</span></div></li>
-        <li><b>2</b><div>Engineering student<span>Kennesaw State</span></div></li>
-        <li><b>3</b><div>Artist<span>Benkum Art</span></div></li>
-        <li><b>4</b><div>Creator<span>3 animated channels</span></div></li>
-      </ul>
+    <div class="c mid">
+      <div class="big r hatsn">3<small>professional hats in 2026.</small></div>
+      <div class="hats r">
+        <div class="hat"><div class="hv"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="8" width="60" height="74" rx="5" fill="#1b1d22" stroke="#e8b44a" stroke-width="2"/><g fill="#2a2d34"><rect x="37" y="16" width="46" height="12" rx="2"/><rect x="37" y="33" width="46" height="12" rx="2"/><rect x="37" y="50" width="46" height="12" rx="2"/></g><g class="led"><circle cx="76" cy="22" r="2.6" fill="#5be37d"/><circle cx="76" cy="39" r="2.6" fill="#5be37d"/><circle cx="76" cy="56" r="2.6" fill="#e8b44a"/></g><path d="M101 30l-9 16h7l-4 16 12-20h-7l5-12z" fill="#e8b44a"/><path d="M14 40c4-6 10-6 14 0M14 52c4-6 10-6 14 0" stroke="#6fc3ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><b>Critical environment tech</b><span>Data center power &amp; cooling</span></div>
+        <div class="hat"><div class="hv"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 14l46 18-46 18-46-18z" fill="#e8b44a"/><path d="M34 41v17c0 6 12 12 26 12s26-6 26-12V41L60 51z" fill="#1b1d22" stroke="#e8b44a" stroke-width="2"/><path d="M100 34v22" stroke="#e8b44a" stroke-width="3"/><circle cx="100" cy="59" r="4" fill="#e8b44a"/><g class="gear" transform="translate(22 66)"><circle r="9" fill="none" stroke="#6fc3ff" stroke-width="4" stroke-dasharray="4 3"/><circle r="4" fill="#6fc3ff"/></g></svg></div><b>Engineering student</b><span>Kennesaw State</span></div>
+        <div class="hat"><div class="hv fan"><img src="assets/what-stayed-open.webp" alt=""><img src="assets/aisle.jpg" alt=""><img src="assets/sandwich.jpg" alt=""></div><b>Creator</b><span>Benkum Art · animated YouTube comedy</span></div>
+      </div>
     </div>
   </section>
   <section class="slide" data-dur="7" aria-label="Looking for something">
