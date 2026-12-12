@@ -14,7 +14,6 @@
 <meta property="og:image" content="https://kwameaa-del.github.io/year-in-review-2026/assets/thumb.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="artifact-thumbnail" href="assets/thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,6 +86,23 @@ cite{display:block;font-style:normal;color:var(--dim);font-size:.78em;margin-top
 @media (min-aspect-ratio:1/1){.wall{grid-template-columns:repeat(6,1fr)}}
 /* story tabs */
 a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a.stat:focus-visible span{color:var(--gold)}a.stat:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.pivot{display:grid;gap:.5em;font-weight:900;font-stretch:112%}
+.pivot .no s{font-size:calc(var(--t2)*.8);color:#ffffff80;text-decoration-thickness:.12em;text-decoration-color:var(--otu)}
+.pivot span{display:block;font-weight:500;font-stretch:100%;font-size:var(--b);color:#ffffffb0;margin-top:.2em}
+.pivot .arrow{font-size:calc(var(--t2)*.8);color:var(--gold);line-height:1}
+.pivot .yes{font-size:var(--t2);line-height:1.05}
+.term{background:#0a0b0e;border:1px solid #ffffff22;border-radius:12px;padding:.2em 1em 1em;font:600 clamp(13px,calc(var(--u)*2.1),30px)/1.5 ui-monospace,Consolas,monospace;box-shadow:0 30px 90px #000c;text-align:left}
+.tbar{display:flex;align-items:center;gap:6px;padding:.6em 0 .7em;color:#ffffff80;font-size:.85em}.tbar i{width:10px;height:10px;border-radius:50%;background:#ffffff33}.tbar span{margin-left:.6em}
+.tl{margin:.15em 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0}
+.slide.on .tl{animation:tl .35s ease-out forwards}.slide.on .tl:nth-of-type(2){animation-delay:.5s}.slide.on .tl:nth-of-type(3){animation-delay:1s}.slide.on .tl:nth-of-type(4){animation-delay:1.5s}.slide.on .tl:nth-of-type(5){animation-delay:2s}.slide.on .tl:nth-of-type(6){animation-delay:2.5s}
+@keyframes tl{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tl b{display:inline-block;padding:0 .4em;border-radius:4px;margin-right:.5em;color:#111}.s1{background:#ff5a4e}.s2{background:var(--otu)}.s3{background:var(--gold)}
+.badges{display:flex;flex-wrap:wrap;gap:clamp(14px,calc(var(--u)*3),48px)}
+.badge{flex:1 1 220px;max-width:460px;display:grid;justify-items:center;text-align:center;gap:.35em;padding:1.2em 1em;border:2px solid var(--gold);border-radius:22px;background:radial-gradient(circle at 50% 0,#e8b44a26,#0c0d10cc 70%)}
+.badge b{font-size:var(--t1);font-weight:900;font-stretch:112%;color:var(--gold);line-height:1}
+.badge span{font-size:.8em;font-weight:700}.badge i{font-style:normal;font-size:.75em;color:#ffffff99}
+@media (prefers-reduced-motion:reduce){.tl{opacity:1!important;animation:none!important}}
+.big.ach{font-size:calc(var(--big)*.62)}.otu .big.ach{color:var(--otu)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -130,64 +146,67 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
 <body>
 <div id="player">
 <main id="deck" aria-roledescription="story" aria-label="Kwame Asiedu's 2026">
-
   <section class="slide" data-dur="7" aria-label="Start">
     <div class="bg"><img class="kb" src="assets/yet-to-let-go.webp" alt=""></div>
     <div class="c">
       <div class="when r">Kwame Asiedu · 2026</div>
       <h1 class="r">Left hand,<br><em>full year.</em></h1>
-      <p class="r">In Akan, <i>benkum</i> means the left hand. It's the hand I create with. Here's everything it made in 2026.</p>
+      <p class="r"><i>Benkum</i> means left hand in Akan. Here's what mine made in 2026.</p>
     </div>
   </section>
-
   <section class="slide" data-dur="9" aria-label="Four hats">
     <div class="bg quiet"><img class="kb" src="assets/second-wind.webp" alt=""></div>
     <div class="c mid split">
       <div class="big r">4<small>hats in 2026.</small></div>
       <ul class="list r">
-        <li><b>1</b><div>Critical environment tech<span>Keeping a data center's power and cooling steady</span></div></li>
+        <li><b>1</b><div>Critical environment tech<span>Data center</span></div></li>
         <li><b>2</b><div>Engineering student<span>Kennesaw State</span></div></li>
-        <li><b>3</b><div>Artist<span>Benkum Art, my solo practice</span></div></li>
-        <li><b>4</b><div>Creator<span>Three animated YouTube channels</span></div></li>
+        <li><b>3</b><div>Artist<span>Benkum Art</span></div></li>
+        <li><b>4</b><div>Creator<span>3 animated channels</span></div></li>
       </ul>
     </div>
   </section>
-
-  <section class="slide" data-dur="9" aria-label="Looking for something">
+  <section class="slide" data-dur="7" aria-label="Looking for something">
     <div class="bg quiet"><img class="kb" src="assets/still-turning.webp" alt=""></div>
     <div class="c mid split">
       <div class="r">
         <div class="when">January – August</div>
         <h2>Looking for <em>something.</em></h2>
       </div>
-      <div class="r" style="display:grid;gap:1em">
-        <p>I went looking for something new to pour myself into. First try: a tennis-prediction channel. 4 videos in, I knew it wasn't me.</p>
-        <p><b>Then I turned to art and animation, and the year took off.</b></p>
+      <div class="pivot r">
+        <div class="no"><s>Tennis predictions</s><span>4 videos in, it wasn't me.</span></div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="yes">Art. <em>Animation.</em><span>And the year took off.</span></div>
       </div>
     </div>
   </section>
-
-  <section class="slide" data-dur="7" aria-label="Hackathon">
+  <section class="slide" data-dur="9" aria-label="Hackathon">
     <div class="bg quiet"><img class="kb" src="assets/a-few-grains.webp" alt=""></div>
-    <div class="c mid">
-      <div class="when r">September</div>
-      <h2 class="r">My first professional <em>AI build.</em></h2>
-      <p class="r">Not a hobby: something built to be used. At the Microsoft Global Hackathon I built an incident-triage assistant in Python with Azure OpenAI. It reads an incident and helps decide what to look at first.</p>
-      <p class="r"><a href="https://github.com/kwameaa-del/incident-triage-assistant">See the code on GitHub</a></p>
+    <div class="c mid split">
+      <div class="r" style="display:grid;gap:.7em">
+        <div class="when">September · Microsoft Global Hackathon</div>
+        <h2>My first professional <em>AI build.</em></h2>
+        <nav class="links"><a href="https://github.com/kwameaa-del/incident-triage-assistant">See the code on GitHub ↗</a></nav>
+      </div>
+      <div class="term r" role="img" aria-label="The incident-triage assistant ranking incidents by severity">
+        <div class="tbar"><i></i><i></i><i></i><span>incident-triage demo</span></div>
+        <p class="tl">Work them in this order:</p>
+        <p class="tl"><b class="s1">SEV1</b> Checkout API returning 500 errors</p>
+        <p class="tl"><b class="s1">SEV1</b> Login service unavailable</p>
+        <p class="tl"><b class="s2">SEV2</b> Search results slow in one region</p>
+        <p class="tl"><b class="s3">SEV3</b> Suspicious email reports</p>
+      </div>
     </div>
   </section>
-
   <section class="slide" data-dur="8" aria-label="Benkum Art is born">
     <div class="bg"><div class="wall" id="wall"></div></div>
     <div class="c">
       <div class="when r">September 3</div>
       <h2 class="r">Benkum Art <em>is born.</em></h2>
-      <p class="r">I've created with my hands before: sculpture, acrylics, ceramics, leather. In 2026 I wanted something new to pour myself into, so I started with digital art, a way to put my work out there and let people reach out.</p>
-      <p class="r">After the first piece, I raised the stakes: one real event from each African country, plus how I felt that day. Loving this creative space is what pulled me into animation.</p>
-      <div class="big r">54<small>countries make Cycle I. Cycle II? Who knows. I surprised myself.</small></div>
+      <p class="r">I make things by hand: sculpture, ceramics, leather. In 2026 I started digital, and one piece became a mission.</p>
+      <div class="big r">54<small>countries, one real day each. That's Cycle I. Cycle II? Who knows.</small></div>
     </div>
   </section>
-
   <section class="slide" data-dur="0" data-hold aria-label="How one piece is made">
     <div class="c mid split flip">
       <div class="media miy r">
@@ -202,24 +221,21 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
           <button type="button" role="tab" aria-selected="false" aria-controls="p1" id="t1">2 · The feeling</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="p2" id="t2">3 · The film</button>
         </div>
-        <div class="pane" id="p0" role="tabpanel" aria-labelledby="t0"><p>September 23, 2026: Rindwine Amadhila, 30, of Oshakati, Namibia, was profiled for spending part of her university study loan on baking courses, while running a bakery alongside her studies.</p></div>
-        <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1" hidden><p>There was another plan. The closed book belongs to it. Her hand rests on the open one, in no hurry to be anywhere else. Some choices are made by what we keep returning to.</p></div>
-        <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><p>One minute on how a piece becomes yours: start from a piece, bring a memory only you have, and I develop it into a one-of-one, finished by hand.</p><p class="dim" style="font-size:.72em">The customer in the film is an illustrative story. <a href="https://benkum.art/cycle-i/make-it-yours/">See it on benkum.art ↗</a></p></div>
+        <div class="pane" id="p0" role="tabpanel" aria-labelledby="t0"><p>Sept 23, 2026: a young baker in Namibia spends part of her student loan on baking classes.</p></div>
+        <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1" hidden><p>Two books. One plan she set aside. One she keeps opening.</p></div>
+        <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><p>One minute: how a piece becomes yours.</p><p class="dim" style="font-size:.72em">Illustrative story. <a href="https://benkum.art/cycle-i/make-it-yours/">More on benkum.art ↗</a></p></div>
       </div>
     </div>
   </section>
-
   <section class="slide" data-dur="8" aria-label="benkum.art goes live">
     <div class="bg"><img class="kb" src="assets/where-i-remain.webp" alt=""></div>
     <div class="c">
       <div class="when r">September 25</div>
       <h2 class="r"><em>benkum.art</em> goes live.</h2>
-      <p class="r">A home for every piece, each one starting from a real day.</p>
       <q class="r">Some things become settled before anyone else notices.<cite>The last line of Where I Remain</cite></q>
       <nav class="links r"><a href="https://benkum.art">Visit benkum.art ↗</a></nav>
     </div>
   </section>
-
   <section class="slide otu" data-dur="14" aria-label="There Goes Otubam">
     <div class="bg"><video class="blur" data-src="assets/aisle.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
     <div class="c mid split">
@@ -227,17 +243,12 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
       <div class="r" style="display:grid;gap:.9em">
         <div class="when">November 5</div>
         <h2>There Goes <em style="color:var(--otu)">Otubam!</em></h2>
-        <p><b>No dialogue. Not one word, from the very first Short.</b> Otubam tries too hard, Uncle Jabam just watches, and every Short loops back into its first frame.</p>
-        <div class="stats">
-          <a class="stat" href="https://www.youtube.com/shorts/OKuhN6Ipob0"><b>28K+</b><span>views · He Shut the Door on the Wrong Guy ▶</span></a>
-          <a class="stat" href="https://www.youtube.com/shorts/lZAkWAj5RAQ"><b>27K+</b><span>views · Caught Stealing the Aisle Seat ▶</span></a>
-        </div>
-        <p class="dim" style="font-size:.78em">97K+ channel views. Nov 20, 15 days in: 24,232 views in one day, about 9× my daily average.</p>
-        <nav class="links"><a href="https://www.youtube.com/@Otubam">Watch There Goes Otubam! ↗</a></nav>
+        <p><b>A no-dialogue comedy channel.</b> Otubam tries too hard. Uncle Jabam just watches.</p>
+        <div class="big ach">24,232<small>views in one day, 15 days after launch · 97K+ total</small></div>
+        <nav class="links"><a href="https://www.youtube.com/shorts/OKuhN6Ipob0">▶ Wrong Guy · 28K+</a><a href="https://www.youtube.com/shorts/lZAkWAj5RAQ">▶ Aisle Seat · 27K+</a><a href="https://www.youtube.com/@Otubam">Channel ↗</a></nav>
       </div>
     </div>
   </section>
-
   <section class="slide otu" data-dur="9" aria-label="Under Cover">
     <div class="bg"><video data-src="assets/undercover.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
     <div class="c mid split flip">
@@ -245,24 +256,22 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
       <div class="r" style="display:grid;gap:.9em">
         <div class="when">November – December</div>
         <h2>Then a <em style="color:var(--otu)">movie.</em></h2>
-        <p><b>Under Cover</b>: Uncle Jabam is the real secret agent. Otubam just wants to look like one. Still not one word of dialogue: two full parts told only through action, faces and the camera. Part 2: December 12.</p>
-        <q>It's no dialogue. It's all animated. That's how it tells a story.<cite>Kwame Asiedu</cite></q>
+        <p><b>Under Cover.</b> A full movie, still no dialogue. Part 2: December 12.</p>
         <nav class="links"><a href="https://youtu.be/9Y1x0yPvI3E">Watch Part 1 ↗</a></nav>
       </div>
     </div>
   </section>
-
-  <section class="slide" data-dur="8" aria-label="Qualified">
+  <section class="slide" data-dur="7" aria-label="Qualified">
     <div class="bg quiet"><img class="kb" src="assets/steady-without-me.webp" alt=""></div>
-    <div class="c mid split">
-      <div class="big r">2<small>qualifications earned at work, alongside everything else here.</small></div>
-      <ul class="list r">
-        <li><b>Feb</b><div>CEQ1, Critical Environment Qualification, Level 1<span>The first one, early in the year.</span></div></li>
-        <li><b>Nov</b><div>QEW1, Qualified Electrical Worker, Level 1<span>It took longer than I planned. I kept going until it was mine.</span></div></li>
-      </ul>
+    <div class="c mid">
+      <div class="when r">Earned at work</div>
+      <div class="badges r">
+        <div class="badge"><b>CEQ1</b><span>Critical Environment Qualification, Level 1</span><i>Q1</i></div>
+        <div class="badge"><b>QEW1</b><span>Qualified Electrical Worker, Level 1</span><i>Q4</i></div>
+      </div>
+      <p class="r dim" style="font-size:.8em">QEW1 took longer than I planned. I kept going until it was mine.</p>
     </div>
   </section>
-
   <section class="slide" data-dur="12" aria-label="Every Box Checked">
     <div class="bg"><video data-src="assets/router.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
     <div class="c mid split flip">
@@ -270,16 +279,12 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
       <div class="r" style="display:grid;gap:.9em">
         <div class="when">Late November</div>
         <h2>Every Box <em>Checked.</em></h2>
-        <p>A town where every rule is followed exactly, and someone always finds the technicality. Made on purpose to be nothing like what I'd normally make.</p>
-        <div class="stats">
-          <div class="stat"><b>48K+</b><span>views, with 7,773 in a single day on Dec 10</span></div>
-          <a class="stat" href="https://www.youtube.com/shorts/50weH0BUmCY"><b>106%</b><span>average viewed · Ari Made the Jacket Sparkle ▶</span></a>
-        </div>
-        <nav class="links"><a href="https://www.youtube.com/@everyboxchecked">Watch Every Box Checked ↗</a></nav>
+        <p>A town where every rule is followed exactly. Nothing like what I'd normally make.</p>
+        <div class="big ach">48K+<small>views, with 7,773 in one day</small></div>
+        <nav class="links"><a href="https://www.youtube.com/shorts/50weH0BUmCY">▶ Ari Made the Jacket Sparkle · 106% viewed</a><a href="https://www.youtube.com/@everyboxchecked">Channel ↗</a></nav>
       </div>
     </div>
   </section>
-
   <section class="slide" data-dur="11" aria-label="Mocha and Jaabi">
     <div class="bg"><video data-src="assets/sandwich.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
     <div class="c mid split">
@@ -287,26 +292,24 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
       <div class="r" style="display:grid;gap:.9em">
         <div class="when">December</div>
         <h2>Mocha <em>&amp; Jaabi.</em></h2>
-        <p>Two cats, a game-show scoreboard, and a food rule Mocha always outsmarts. It started as an experiment.</p>
+        <p>Two cats, one scoreboard, one food rule. It started as an experiment.</p>
         <div class="stats"><div class="stat"><b>3,031</b><span>views in its first 23 hours</span></div><div class="stat"><b>103%</b><span>average viewed: people watched it twice</span></div></div>
         <nav class="links"><a href="https://www.youtube.com/@mocha_jaabi">Watch Mocha &amp; Jaabi ↗</a></nav>
       </div>
     </div>
   </section>
-
   <section class="slide" data-dur="12" aria-label="Rebuilt, not patched">
     <div class="bg quiet"><img class="kb" src="assets/no-fixed-point.webp" alt=""></div>
     <div class="c mid split">
       <div class="r"><div class="when">What didn't work, and what worked differently</div><h2>Rebuilt, <em>not patched.</em></h2></div>
       <ul class="list r">
-        <li><b>♥</b><div>Passion first<span>There Goes Otubam! came straight from loving the work.</span></div></li>
-        <li><b>↗</b><div>Numbers lagged, so I experimented<span>Mocha &amp; Jaabi began as a test channel. It stuck.</span></div></li>
-        <li><b>⇄</b><div>Out of my lane, on purpose<span>Every Box Checked is the opposite of what I'd normally make.</span></div></li>
-        <li><b>→</b><div>Shop before audience<span>I built a full art shop, then closed it. Why pay for a shop when my own site can sell directly, at my own prices?</span></div></li>
+        <li><b>♥</b><div>Passion first<span>There Goes Otubam!</span></div></li>
+        <li><b>↗</b><div>Numbers lagged, so I experimented<span>Mocha &amp; Jaabi. It stuck.</span></div></li>
+        <li><b>⇄</b><div>Out of my lane, on purpose<span>Every Box Checked</span></div></li>
+        <li><b>→</b><div>Shop before audience<span>Closed my art shop. My own site sells direct.</span></div></li>
       </ul>
     </div>
   </section>
-
   <section class="slide" data-dur="0" data-hold aria-label="2027">
     <div class="bg quiet"><img class="kb" src="assets/the-shine-holds.webp" alt=""></div>
     <div class="c mid">
@@ -320,9 +323,8 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
       <div class="r" style="display:grid;gap:.7em"><button type="button" class="again" id="again">Play my year again ↺</button></div>
     </div>
   </section>
-
   <div id="bars" aria-hidden="true"></div>
-  <div id="who" aria-hidden="true"><i></i>Kwame · 2026</div>
+  <div id="who" aria-hidden="true"><i></i>Kwame Asiedu</div>
   <div id="ctl">
     <button type="button" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="ppi" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
   </div>
@@ -331,7 +333,6 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
   <div id="hint">Tap to go on · hold to pause · ← → keys work too</div>
 </main>
 </div>
-
 <script>
 {
 const PIECES=["yet-to-let-go","bound-to-outlast","wonder-dread","no-fixed-point","her-hands-go-first","the-shine-holds","still-turning","where-i-remain","steady-without-me","a-few-grains","second-wind","already-landed"];
