@@ -190,6 +190,20 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 .mj .when,.mj h2 em,.mj .big,.mj .stat b{color:var(--mj)}.mj .links a{color:var(--mj)}
 .otu .links a{color:var(--otu)}
 .otu .frame{box-shadow:0 0 0 3px var(--otu),0 30px 90px #000c}.ebc .frame{box-shadow:0 0 0 3px var(--ebc),0 30px 90px #000c}.mj .frame{box-shadow:0 0 0 3px var(--mj),0 30px 90px #000c}
+.vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vital{display:grid;justify-items:center;gap:.1em;padding:.6em .3em;border-radius:14px;background:#0c0d10cc;border:1px solid #5be37d55;color:#5be37d}
+.vital svg{width:clamp(26px,calc(var(--u)*4.5),60px);height:auto}.vital b{color:#fff;font-size:.8em}.vital i{font-style:normal;font-size:.6em;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.slide.on .vital svg{animation:breathe 2.4s ease-in-out infinite}.slide.on .vital:nth-child(2) svg{animation-delay:.8s}.slide.on .vital:nth-child(3) svg{animation-delay:1.6s}
+@keyframes breathe{50%{opacity:.55}}
+.pulse{width:100%;height:clamp(26px,calc(var(--u)*4),56px)}.pulse path{fill:none;stroke:#5be37d;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;filter:drop-shadow(0 0 4px #5be37d)}
+.slide.on .pulse path{animation:ekg 2.6s linear infinite}@keyframes ekg{to{stroke-dashoffset:-420}}
+.ah{font-size:calc(var(--t1)*1.15)}
+.ahpics{display:flex;gap:10px}.ahpics img{width:clamp(60px,18vw,170px);aspect-ratio:9/14;object-fit:cover;border-radius:10px;border:2px solid #fff3;opacity:0}
+.ahpics img:nth-child(1){border-color:var(--gold)}.ahpics img:nth-child(2){border-color:var(--otu)}.ahpics img:nth-child(3){border-color:var(--ebc)}.ahpics img:nth-child(4){border-color:var(--mj)}
+.slide.on .ahpics img{animation:pop .4s ease-out forwards}.slide.on .ahpics img:nth-child(2){animation-delay:.12s}.slide.on .ahpics img:nth-child(3){animation-delay:.24s}.slide.on .ahpics img:nth-child(4){animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){.pulse path{stroke-dashoffset:0;animation:none!important}.ahpics img{opacity:1!important;animation:none!important}.vital svg{animation:none!important}}
+@media (max-aspect-ratio:1/1){[aria-label="Day job"] .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px}[aria-label="Day job"] .badge{padding:.6em .4em;border-radius:14px;max-width:none}[aria-label="Day job"] .badge b{font-size:calc(var(--t2)*.9)}[aria-label="Day job"] .badge span{font-size:.62em}[aria-label="Day job"] .badge i{font-size:.6em}[aria-label="Day job"] .c{gap:.7em}[aria-label="Day job"] .c>div{gap:.5em!important}.pulse{height:22px}}
+@media (min-aspect-ratio:1/1){[aria-label="Day job"] .badges{display:grid;grid-template-columns:1fr;gap:12px}[aria-label="Day job"] .badge{max-width:none}[aria-label="Day job"] .badge b{font-size:calc(var(--t2)*.85)}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -252,19 +266,45 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
       </div>
     </div>
   </section>
-  <section class="slide" data-dur="9" aria-label="Looking for something">
-    <div class="bg quiet"><img class="kb" src="assets/still-turning.webp" alt=""></div>
+  <section class="slide" data-dur="9" aria-label="Day job">
+    <div class="bg quiet"><img class="kb" src="assets/steady-without-me.webp" alt=""></div>
+    <div class="c mid split">
+      <div class="r" style="display:grid;gap:.7em">
+        <div class="when">Day job · all year</div>
+        <h2>Critical environment <em>tech.</em></h2>
+        <p style="font-size:var(--b);color:#ffffffc0">I keep a data center's power and cooling steady, so everything it runs stays on.</p>
+        <div class="vitals" role="img" aria-label="Power, cooling and uptime, all steady">
+          <div class="vital"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 4L10 28h12l-3 16 19-26H26z" fill="currentColor"/></svg><b>Power</b><i>steady</i></div>
+          <div class="vital"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M24 4v40M7 14l34 20M41 14L7 34"/><path d="M19 7l5 4 5-4M19 41l5-4 5 4"/></g></svg><b>Cooling</b><i>steady</i></div>
+          <div class="vital"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M15 25l6 6 12-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Uptime</b><i>on</i></div>
+        </div>
+        <svg class="pulse" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22h70l10-14 10 26 10-18 8 6h62l10-14 10 26 10-18 8 6h82"/></svg>
+      </div>
+      <div class="r" style="display:grid;gap:.6em">
+        <div class="when" style="color:#ffffffa0">Qualifications earned at work</div>
+        <div class="badges r">
+        <div class="badge"><b>CEQ1</b><span>Critical Environment Qualification, Level 1</span><i>First quarter of 2026</i></div>
+        <div class="badge"><b>QEW1</b><span>Qualified Electrical Worker, Level 1</span><i>Fourth quarter of 2026</i></div>
+      </div>
+      </div>
+    </div>
+  </section>
+  <section class="slide" data-dur="9" aria-label="Kennesaw State">
+    <div class="bg quiet"><img class="kb" src="assets/bound-to-outlast.webp" alt=""></div>
     <div class="c mid split">
       <div class="r" style="display:grid;gap:.5em">
-        <div class="when">Case file · January – August</div>
-        <h2>Looking for <em>something<span class="dots"><i>.</i><i>.</i><i>.</i></span></em></h2>
-        <p style="font-size:var(--b);color:#ffffffc0">A hobby. A different direction.</p>
+        <div class="when">Kennesaw State · Engineering path</div>
+        <div class="big" style="font-size:calc(var(--big)*.7)">43<small>credits earned in 2026, alongside <span class="life">life<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c18-6 40-7 60-3s28 3 36-2"/></svg></span>.</small></div>
       </div>
-      <div class="case r" role="img" aria-label="A magnifying glass searches three clues: tennis predictions, ruled out after 4 videos; then art and animation, found.">
-        <div class="clue no"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#c9e04a"/><path d="M14 18c10 6 10 22 0 28M50 18c-10 6-10 22 0 28" stroke="#fff" stroke-width="3.5" fill="none"/></svg><b>Tennis predictions</b><span>4 videos</span><i class="stamp red">Not it</i></div>
-        <div class="clue yes"><svg viewBox="0 0 64 64"><path d="M32 8C18 8 8 18 8 31c0 12 9 19 17 19 4 0 5-3 5-5 0-3 3-5 6-5h6c8 0 14-6 14-14C56 16 45 8 32 8z" fill="#e8b44a"/><circle cx="20" cy="28" r="4" fill="#ff5a4e"/><circle cx="30" cy="19" r="4" fill="#6fc3ff"/><circle cx="43" cy="22" r="4" fill="#5be37d"/></svg><b>Art</b><span>Benkum Art</span><i class="stamp">Found</i></div>
-        <div class="clue yes"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="6" fill="#ff8f2e"/><path d="M27 25v16l13-8z" fill="#111"/><path d="M14 12l8 4M50 12l-8 4" stroke="#ff8f2e" stroke-width="3" stroke-linecap="round"/></svg><b>Animation</b><span>YouTube comedy</span><i class="stamp">Found</i></div>
-        <svg class="lens" viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="#ffffff14" stroke="#e8b44a" stroke-width="7"/><circle cx="40" cy="40" r="22" fill="none" stroke="#ffffff30" stroke-width="2"/><path d="M61 61l26 26" stroke="#e8b44a" stroke-width="11" stroke-linecap="round"/><path d="M30 26a16 16 0 0 1 14-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+      <div class="r" style="display:grid;gap:.9em">
+        <div class="terms" role="img" aria-label="Credits by term: Spring 18, Summer 6, Fall 16, plus 3 by exam">
+          <div style="--w:18"><b>18</b><span>Spring</span></div><div style="--w:6"><b>6</b><span>Summer</span></div><div style="--w:16"><b>16</b><span>Fall</span></div><div class="ex" style="--w:3"><b>+3</b><span>Exam</span></div>
+        </div>
+        <div class="cgroup"><small>Spring · 6 classes</small><div class="chips"><span>Political Science</span><span>Art</span><span>Communication</span><span>Psychology</span><span>U.S. History</span><span>World History</span></div></div>
+        <div class="cgroup"><small>Summer · 2 classes</small><div class="chips"><span>College Algebra</span><span>English Comp II</span></div></div>
+        <div class="cgroup"><small>Fall · 6 classes</small><div class="chips"><span class="k">Chemistry</span><span class="k">Precalculus</span><span class="k">Programming I</span><span class="k">Technical Writing</span><span class="k">Intro to Engineering</span><span>Economics</span></div></div>
+        <div class="cgroup"><small>By exam · 1</small><div class="chips"><span>English Comp I</span></div></div>
+        <p class="legend"><span class="k">gold</span> = engineering core</p>
       </div>
     </div>
   </section>
@@ -287,6 +327,31 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
       </div>
     </div>
   </section>
+  <section class="slide" data-dur="5" aria-label="After hours">
+    <div class="bg" style="filter:brightness(.45) saturate(.8)"><div class="wall" id="wall2"></div></div>
+    <div class="c mid">
+      <div class="when r">Outside work and school</div>
+      <h2 class="r ah">After <em>hours.</em></h2>
+      <p class="r" style="font-size:var(--b);color:#ffffffc0">What I build for fun.</p>
+      <div class="ahpics r" aria-hidden="true"><img src="assets/what-stayed-open.webp" alt=""><img src="assets/door.jpg" alt=""><img src="assets/sparkle.jpg" alt=""><img src="assets/sandwich.jpg" alt=""></div>
+    </div>
+  </section>
+  <section class="slide" data-dur="9" aria-label="Looking for something">
+    <div class="bg quiet"><img class="kb" src="assets/still-turning.webp" alt=""></div>
+    <div class="c mid split">
+      <div class="r" style="display:grid;gap:.5em">
+        <div class="when">Case file · January – August</div>
+        <h2>Looking for <em>something<span class="dots"><i>.</i><i>.</i><i>.</i></span></em></h2>
+        <p style="font-size:var(--b);color:#ffffffc0">A hobby. A different direction.</p>
+      </div>
+      <div class="case r" role="img" aria-label="A magnifying glass searches three clues: tennis predictions, ruled out after 4 videos; then art and animation, found.">
+        <div class="clue no"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#c9e04a"/><path d="M14 18c10 6 10 22 0 28M50 18c-10 6-10 22 0 28" stroke="#fff" stroke-width="3.5" fill="none"/></svg><b>Tennis predictions</b><span>4 videos</span><i class="stamp red">Not it</i></div>
+        <div class="clue yes"><svg viewBox="0 0 64 64"><path d="M32 8C18 8 8 18 8 31c0 12 9 19 17 19 4 0 5-3 5-5 0-3 3-5 6-5h6c8 0 14-6 14-14C56 16 45 8 32 8z" fill="#e8b44a"/><circle cx="20" cy="28" r="4" fill="#ff5a4e"/><circle cx="30" cy="19" r="4" fill="#6fc3ff"/><circle cx="43" cy="22" r="4" fill="#5be37d"/></svg><b>Art</b><span>Benkum Art</span><i class="stamp">Found</i></div>
+        <div class="clue yes"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="6" fill="#ff8f2e"/><path d="M27 25v16l13-8z" fill="#111"/><path d="M14 12l8 4M50 12l-8 4" stroke="#ff8f2e" stroke-width="3" stroke-linecap="round"/></svg><b>Animation</b><span>YouTube comedy</span><i class="stamp">Found</i></div>
+        <svg class="lens" viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="#ffffff14" stroke="#e8b44a" stroke-width="7"/><circle cx="40" cy="40" r="22" fill="none" stroke="#ffffff30" stroke-width="2"/><path d="M61 61l26 26" stroke="#e8b44a" stroke-width="11" stroke-linecap="round"/><path d="M30 26a16 16 0 0 1 14-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+      </div>
+    </div>
+  </section>
   <section class="slide" data-dur="10" aria-label="Benkum Art is born">
     <div class="bg"><div class="wall" id="wall"></div></div>
     <div class="kente top" aria-hidden="true"></div>
@@ -299,6 +364,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
       <div class="r" style="display:grid;gap:.6em">
         <div class="map" role="img" aria-label="54 squares, one for each African country"><i style="animation-delay:0.60s"></i><i style="animation-delay:0.64s"></i><i style="animation-delay:0.67s"></i><i style="animation-delay:0.70s"></i><i style="animation-delay:0.74s"></i><i style="animation-delay:0.78s"></i><i style="animation-delay:0.81s"></i><i style="animation-delay:0.84s"></i><i style="animation-delay:0.88s"></i><i style="animation-delay:0.92s"></i><i style="animation-delay:0.95s"></i><i style="animation-delay:0.98s"></i><i style="animation-delay:1.02s"></i><i style="animation-delay:1.06s"></i><i style="animation-delay:1.09s"></i><i style="animation-delay:1.12s"></i><i style="animation-delay:1.16s"></i><i style="animation-delay:1.20s"></i><i style="animation-delay:1.23s"></i><i style="animation-delay:1.27s"></i><i style="animation-delay:1.30s"></i><i style="animation-delay:1.33s"></i><i style="animation-delay:1.37s"></i><i style="animation-delay:1.41s"></i><i style="animation-delay:1.44s"></i><i style="animation-delay:1.48s"></i><i style="animation-delay:1.51s"></i><i style="animation-delay:1.54s"></i><i style="animation-delay:1.58s"></i><i style="animation-delay:1.62s"></i><i style="animation-delay:1.65s"></i><i style="animation-delay:1.69s"></i><i style="animation-delay:1.72s"></i><i style="animation-delay:1.75s"></i><i style="animation-delay:1.79s"></i><i style="animation-delay:1.83s"></i><i style="animation-delay:1.86s"></i><i style="animation-delay:1.90s"></i><i style="animation-delay:1.93s"></i><i style="animation-delay:1.97s"></i><i style="animation-delay:2.00s"></i><i style="animation-delay:2.04s"></i><i style="animation-delay:2.07s"></i><i style="animation-delay:2.10s"></i><i style="animation-delay:2.14s"></i><i style="animation-delay:2.18s"></i><i style="animation-delay:2.21s"></i><i style="animation-delay:2.25s"></i><i style="animation-delay:2.28s"></i><i style="animation-delay:2.31s"></i><i style="animation-delay:2.35s"></i><i style="animation-delay:2.39s"></i><i style="animation-delay:2.42s"></i><i style="animation-delay:2.46s"></i></div>
         <div class="big" style="font-size:calc(var(--big)*.6)">54<small>countries, one real day each. That's Cycle I. Cycle II? Who knows. I already surprised myself.</small></div>
+        <nav class="links"><a href="https://benkum.art">See every piece at benkum.art ↗</a></nav>
       </div>
     </div>
   </section>
@@ -323,22 +389,6 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
       </div>
     </div>
   </section>
-  <section class="slide" data-dur="8" aria-label="benkum.art goes live">
-    <div class="bg quiet"><img class="kb" src="assets/where-i-remain.webp" alt=""></div>
-    <div class="kente top" aria-hidden="true"></div>
-    <div class="c mid split">
-      <div class="r" style="display:grid;gap:.7em">
-        <div class="when">September 25</div>
-        <h2><em>benkum.art</em> goes live.</h2>
-        <p style="font-size:var(--b);color:#ffffffc0">A home for every piece.</p>
-        <nav class="links"><a href="https://benkum.art">Visit benkum.art ↗</a></nav>
-      </div>
-      <a class="browser r" href="https://benkum.art" aria-label="benkum.art, a gallery of the pieces">
-        <div class="bbar"><i></i><i></i><i></i><span>benkum.art</span></div>
-        <div class="bgrid"><img src="assets/where-i-remain.webp" alt=""><img src="assets/what-stayed-open.webp" alt=""><img src="assets/still-turning.webp" alt=""><img src="assets/her-hands-go-first.webp" alt=""><img src="assets/the-shine-holds.webp" alt=""><img src="assets/already-landed.webp" alt=""></div>
-      </a>
-    </div>
-  </section>
   <section class="slide otu" data-dur="14" aria-label="There Goes Otubam">
     <div class="bg"><video class="blur" data-src="assets/door.mp4" muted loop playsinline preload="none" style="filter:blur(28px) brightness(.5);transform:scale(1.2)"></video></div>
     <div class="c mid split">
@@ -349,35 +399,6 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
         <p><b>A no-dialogue comedy channel.</b> Otubam tries too hard. Uncle Jabam just watches.</p>
         <div class="big ach">24,232<small>views in one day, 15 days after launch · 97K+ total</small></div>
         <nav class="links"><a href="https://www.youtube.com/shorts/OKuhN6Ipob0">▶ Wrong Guy · 28K+</a><a href="https://www.youtube.com/shorts/lZAkWAj5RAQ">▶ Aisle Seat · 27K+</a><a href="https://www.youtube.com/@Otubam">Channel ↗</a></nav>
-      </div>
-    </div>
-  </section>
-  <section class="slide" data-dur="7" aria-label="Qualified">
-    <div class="bg quiet"><img class="kb" src="assets/steady-without-me.webp" alt=""></div>
-    <div class="c mid">
-      <div class="when r">Earned at work</div>
-      <div class="badges r">
-        <div class="badge"><b>CEQ1</b><span>Critical Environment Qualification, Level 1</span><i>First quarter of 2026</i></div>
-        <div class="badge"><b>QEW1</b><span>Qualified Electrical Worker, Level 1</span><i>Fourth quarter of 2026</i></div>
-      </div>
-    </div>
-  </section>
-  <section class="slide" data-dur="9" aria-label="Kennesaw State">
-    <div class="bg quiet"><img class="kb" src="assets/bound-to-outlast.webp" alt=""></div>
-    <div class="c mid split">
-      <div class="r" style="display:grid;gap:.5em">
-        <div class="when">Kennesaw State · Engineering path</div>
-        <div class="big" style="font-size:calc(var(--big)*.7)">43<small>credits earned in 2026, alongside <span class="life">life<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c18-6 40-7 60-3s28 3 36-2"/></svg></span>.</small></div>
-      </div>
-      <div class="r" style="display:grid;gap:.9em">
-        <div class="terms" role="img" aria-label="Credits by term: Spring 18, Summer 6, Fall 16, plus 3 by exam">
-          <div style="--w:18"><b>18</b><span>Spring</span></div><div style="--w:6"><b>6</b><span>Summer</span></div><div style="--w:16"><b>16</b><span>Fall</span></div><div class="ex" style="--w:3"><b>+3</b><span>Exam</span></div>
-        </div>
-        <div class="cgroup"><small>Spring · 6 classes</small><div class="chips"><span>Political Science</span><span>Art</span><span>Communication</span><span>Psychology</span><span>U.S. History</span><span>World History</span></div></div>
-        <div class="cgroup"><small>Summer · 2 classes</small><div class="chips"><span>College Algebra</span><span>English Comp II</span></div></div>
-        <div class="cgroup"><small>Fall · 6 classes</small><div class="chips"><span class="k">Chemistry</span><span class="k">Precalculus</span><span class="k">Programming I</span><span class="k">Technical Writing</span><span class="k">Intro to Engineering</span><span>Economics</span></div></div>
-        <div class="cgroup"><small>By exam · 1</small><div class="chips"><span>English Comp I</span></div></div>
-        <p class="legend"><span class="k">gold</span> = engineering core</p>
       </div>
     </div>
   </section>
@@ -456,7 +477,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 <script>
 {
 const PIECES=["yet-to-let-go","bound-to-outlast","wonder-dread","no-fixed-point","her-hands-go-first","the-shine-holds","still-turning","where-i-remain","steady-without-me","a-few-grains","second-wind","already-landed"];
-document.getElementById("wall").innerHTML=[...PIECES,...PIECES].map(s=>`<img src="assets/${s}.webp" alt="" loading="lazy">`).join("");
+["wall","wall2"].forEach(id=>{const w=document.getElementById(id);if(w)w.innerHTML=[...PIECES,...PIECES].map(s=>`<img src="assets/${s}.webp" alt="" loading="lazy">`).join("")});
 
 const slides=[...document.querySelectorAll(".slide")],bars=document.getElementById("bars"),deck=document.getElementById("deck");
 bars.innerHTML=slides.map(()=>"<i><b></b></i>").join("");
