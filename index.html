@@ -234,6 +234,56 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 .slide.on .honor{animation:pop .5s ease-out .5s backwards}.slide.on .honor svg{animation:breathe 2.4s ease-in-out 1.2s infinite}
 @media (max-aspect-ratio:1/1){.honor{padding:.3em .7em .3em .4em}.honor svg{width:28px}.honor b{font-size:.72em}.honor i{font-size:.52em}}
 @media (max-aspect-ratio:1/1){[aria-label="Kennesaw State"] .terms{height:50px}[aria-label="Kennesaw State"] .c>div{gap:.55em!important}[aria-label="Kennesaw State"] .c{gap:.6em}[aria-label="Kennesaw State"] .cgroup{gap:.25em}[aria-label="Kennesaw State"] .chips span{padding-top:.25em;padding-bottom:.25em}}
+/* ---- interactive layer ---- */
+.panel{display:grid;gap:.5em;justify-self:start;padding:.8em 1em .9em;border-radius:18px;background:#0a0d14d9;border:1px solid #ffffff22;box-shadow:0 20px 60px #000a}
+.pstat{font-size:.62em;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:#ffffffb0}
+.sws{position:relative;display:flex;gap:clamp(14px,calc(var(--u)*3),40px)}
+.sw{position:relative;z-index:1;display:grid;justify-items:center;gap:.35em;background:none;border:0;color:#fff;cursor:pointer;padding:.2em;font:inherit}
+.sw b{font-size:.62em;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#ffffff90;transition:color .3s}
+.track{display:block;width:clamp(54px,calc(var(--u)*7.5),96px);height:clamp(28px,calc(var(--u)*3.9),50px);border-radius:99px;background:#1b2130;border:2px solid #ffffff2a;position:relative;transition:background .3s,border-color .3s,box-shadow .3s}
+.knob{position:absolute;top:50%;left:6%;width:42%;aspect-ratio:1;border-radius:50%;background:#cfd4dd;transform:translateY(-50%);transition:left .25s cubic-bezier(.3,1.4,.5,1),background .3s}
+.sw[aria-checked="true"] .track{background:color-mix(in srgb,var(--sc) 35%,#111);border-color:var(--sc);box-shadow:0 0 22px color-mix(in srgb,var(--sc) 70%,transparent)}
+.sw[aria-checked="true"] .knob{left:52%;background:var(--sc)}
+.sw[aria-checked="true"] b{color:var(--sc)}
+.sw:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:12px}
+.bus{position:absolute;left:8%;right:8%;top:calc(clamp(28px,calc(var(--u)*3.9),50px)/2 + .2em);width:84%;height:10px;z-index:0;overflow:visible}
+.bus path{fill:none;stroke:#ffffff22;stroke-width:3;stroke-dasharray:6 6}
+[data-boot].powered .bus path{stroke:var(--gold);stroke-dasharray:none;filter:drop-shadow(0 0 6px var(--gold))}
+[data-boot] .bg{transition:filter 1s}
+[data-boot]:not(.powered) .bg{filter:brightness(.4) grayscale(.7)}
+[data-boot] h1 em{transition:text-shadow .6s}
+[data-boot].powered h1 em{text-shadow:0 0 30px #e8b44a99}
+[data-boot].powered .pstat{color:var(--gold)}
+.dragme{position:absolute;z-index:3;left:2%;top:14%;font-size:.55em;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#111;background:var(--gold);padding:.25em .6em;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .3s}
+.case.wait .dragme{opacity:1;animation:bob 1.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.slide.on .case .lens{pointer-events:auto;cursor:grab;touch-action:none}
+.slide.on .case.manual .lens,.slide.on .case.wait .lens{animation:none;left:-4%;top:50%}
+.slide.on .case.manual .lens{cursor:grabbing}
+.slide.on .case.wait .stamp,.slide.on .case.manual .stamp{animation:none}
+.slide.on .case.wait .clue.no,.slide.on .case.manual .clue.no{animation:none}
+.slide.on .case .clue.hit .stamp{animation:stamp .25s ease-out forwards!important}
+.slide.on .case .clue.no.hit{animation:dim .4s .3s forwards!important}
+.slide.on .clue{pointer-events:auto;cursor:pointer}
+.clue:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mapw{position:relative;display:grid;gap:.35em;width:100%}.mapw .map{width:100%}
+.slide.on .map{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.map i.lit{outline:2px solid #fff;outline-offset:1px}
+.tapnote{font-size:.55em;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#ffffff90}
+.pick{position:absolute;z-index:4;bottom:calc(100% + 8px);left:0;display:flex;gap:.6em;align-items:center;padding:.45em .7em .45em .45em;border-radius:12px;background:#0c0d10f2;border:1px solid var(--gold);box-shadow:0 16px 40px #000c;animation:pop .3s ease-out}
+.pick[hidden]{display:none}
+.pick img{width:clamp(64px,calc(var(--u)*10),140px);aspect-ratio:2/3;object-fit:cover;border-radius:6px}
+.pick span{display:grid;gap:.15em}.pick b{font-size:.75em;font-weight:900}.pick i{font-style:normal;font-size:.55em;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.hold{display:inline-flex;align-items:center;gap:.6em;justify-self:start;padding:.45em .9em .45em .5em;border-radius:99px;background:#0c0d10cc;border:1px solid #5be37d77;color:#fff;font:inherit;font-size:.68em;font-weight:900;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.ring{--p:0;width:1.9em;height:1.9em;border-radius:50%;background:conic-gradient(#5be37d calc(var(--p)*1%),#ffffff22 0);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%);mask:radial-gradient(circle,transparent 52%,#000 54%)}
+.hold:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.checked .hold{border-color:#5be37d;background:#0f2a18}
+.checked .vital{border-color:#5be37d;box-shadow:0 0 18px #5be37d55}
+.checked .vital i::after{content:" ✓"}
+.sysok{display:inline-flex;align-items:center;gap:.35em;margin-left:.8em;font-size:.85em;color:#5be37d}
+.sysok i{width:.6em;height:.6em;border-radius:50%;background:var(--sc);box-shadow:0 0 8px var(--sc)}
+.slide.on .sysok i{animation:breathe 2s ease-in-out infinite}.slide.on .sysok i:nth-child(2){animation-delay:.3s}.slide.on .sysok i:nth-child(3){animation-delay:.6s}
+@media (max-aspect-ratio:1/1){.panel{padding:.6em .8em .7em}.sws{gap:16px}.sysok{display:flex;margin:.3em 0 0}}
+@media (prefers-reduced-motion:reduce){.knob,.track{transition:none}.case.wait .dragme{animation:none}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -277,12 +327,21 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 <body>
 <div id="player">
 <main id="deck" aria-roledescription="story" aria-label="Kwame Asiedu's 2026">
-  <section class="slide" data-dur="7" aria-label="Start">
+  <section class="slide" data-dur="0" data-boot aria-label="Start">
     <div class="bg"><img class="kb" src="assets/yet-to-let-go.webp" alt=""></div>
     <div class="c">
       <div class="when r">Kwame Asiedu · 2026</div>
       <h1 class="r">Engineering mind.<br><em>Creator after hours.</em></h1>
       <p class="r">Data center tech. Engineering student. Here's my 2026.</p>
+      <div class="panel r" role="group" aria-label="Power up my 2026">
+        <div class="panelhead"><span class="pstat" aria-live="polite">Flip all three to power up my 2026</span></div>
+        <div class="sws">
+          <button type="button" class="sw" role="switch" aria-checked="false" style="--sc:#5be37d"><span class="track"><span class="knob"></span></span><b>Work</b></button>
+          <button type="button" class="sw" role="switch" aria-checked="false" style="--sc:var(--gold)"><span class="track"><span class="knob"></span></span><b>School</b></button>
+          <button type="button" class="sw" role="switch" aria-checked="false" style="--sc:var(--otu)"><span class="track"><span class="knob"></span></span><b>Creator</b></button>
+          <svg class="bus" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5H300"/></svg>
+        </div>
+      </div>
     </div>
   </section>
   <section class="slide" data-dur="9" aria-label="Three professional hats">
@@ -308,6 +367,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
           <div class="vital"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M24 4v40M7 14l34 20M41 14L7 34"/><path d="M19 7l5 4 5-4M19 41l5-4 5 4"/></g></svg><b>Cooling</b><i>steady</i></div>
           <div class="vital"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M15 25l6 6 12-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Uptime</b><i>on</i></div>
         </div>
+        <button type="button" class="hold" aria-label="Hold to run a systems check"><span class="ring"></span><span class="hl">Hold to run a systems check</span></button>
         <svg class="pulse" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22h70l10-14 10 26 10-18 8 6h62l10-14 10 26 10-18 8 6h82"/></svg>
       </div>
       <div class="r" style="display:grid;gap:.6em">
@@ -372,7 +432,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
       </div>
     </div>
   </section>
-  <section class="slide" data-dur="9" aria-label="Looking for something">
+  <section class="slide" data-dur="10" aria-label="Looking for something">
     <div class="bg quiet"><img class="kb" src="assets/still-turning.webp" alt=""></div>
     <div class="c mid split">
       <div class="r" style="display:grid;gap:.5em">
@@ -380,11 +440,11 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
         <h2>Looking for <em>something<span class="dots"><i>.</i><i>.</i><i>.</i></span></em></h2>
         <p style="font-size:var(--b);color:#ffffffc0">A hobby. A different direction.</p>
       </div>
-      <div class="case r" role="img" aria-label="A magnifying glass searches three clues: tennis predictions, ruled out after 4 videos; then art and animation, found.">
-        <div class="clue no"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#c9e04a"/><path d="M14 18c10 6 10 22 0 28M50 18c-10 6-10 22 0 28" stroke="#fff" stroke-width="3.5" fill="none"/></svg><b>Tennis predictions</b><span>4 videos</span><i class="stamp red">Not it</i></div>
-        <div class="clue yes"><svg viewBox="0 0 64 64"><path d="M32 8C18 8 8 18 8 31c0 12 9 19 17 19 4 0 5-3 5-5 0-3 3-5 6-5h6c8 0 14-6 14-14C56 16 45 8 32 8z" fill="#e8b44a"/><circle cx="20" cy="28" r="4" fill="#ff5a4e"/><circle cx="30" cy="19" r="4" fill="#6fc3ff"/><circle cx="43" cy="22" r="4" fill="#5be37d"/></svg><b>Art</b><span>Benkum Art</span><i class="stamp">Found</i></div>
-        <div class="clue yes"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="6" fill="#ff8f2e"/><path d="M27 25v16l13-8z" fill="#111"/><path d="M14 12l8 4M50 12l-8 4" stroke="#ff8f2e" stroke-width="3" stroke-linecap="round"/></svg><b>Animation</b><span>YouTube comedy</span><i class="stamp">Found</i></div>
-        <svg class="lens" viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="#ffffff14" stroke="#e8b44a" stroke-width="7"/><circle cx="40" cy="40" r="22" fill="none" stroke="#ffffff30" stroke-width="2"/><path d="M61 61l26 26" stroke="#e8b44a" stroke-width="11" stroke-linecap="round"/><path d="M30 26a16 16 0 0 1 14-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+      <div class="case r" aria-label="Drag the magnifying glass over the clues, or tap a clue">
+        <div class="clue no" tabindex="0" role="button" aria-label="Tennis predictions, 4 videos: not it"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#c9e04a"/><path d="M14 18c10 6 10 22 0 28M50 18c-10 6-10 22 0 28" stroke="#fff" stroke-width="3.5" fill="none"/></svg><b>Tennis predictions</b><span>4 videos</span><i class="stamp red">Not it</i></div>
+        <div class="clue yes" tabindex="0" role="button" aria-label="Art, Benkum Art: found"><svg viewBox="0 0 64 64"><path d="M32 8C18 8 8 18 8 31c0 12 9 19 17 19 4 0 5-3 5-5 0-3 3-5 6-5h6c8 0 14-6 14-14C56 16 45 8 32 8z" fill="#e8b44a"/><circle cx="20" cy="28" r="4" fill="#ff5a4e"/><circle cx="30" cy="19" r="4" fill="#6fc3ff"/><circle cx="43" cy="22" r="4" fill="#5be37d"/></svg><b>Art</b><span>Benkum Art</span><i class="stamp">Found</i></div>
+        <div class="clue yes" tabindex="0" role="button" aria-label="Animation, YouTube comedy: found"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="6" fill="#ff8f2e"/><path d="M27 25v16l13-8z" fill="#111"/><path d="M14 12l8 4M50 12l-8 4" stroke="#ff8f2e" stroke-width="3" stroke-linecap="round"/></svg><b>Animation</b><span>YouTube comedy</span><i class="stamp">Found</i></div>
+        <span class="dragme" aria-hidden="true">Drag me</span><svg class="lens" viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="#ffffff14" stroke="#e8b44a" stroke-width="7"/><circle cx="40" cy="40" r="22" fill="none" stroke="#ffffff30" stroke-width="2"/><path d="M61 61l26 26" stroke="#e8b44a" stroke-width="11" stroke-linecap="round"/><path d="M30 26a16 16 0 0 1 14-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>
       </div>
     </div>
   </section>
@@ -399,7 +459,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
         <div class="meds" role="img" aria-label="By hand: painting, drawing, sculpture, ceramics, leather. Then digital."><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6l12 12-16 16-12-12z" fill="#fcd116"/><path d="M14 22l12 12c-4 6-12 8-18 8 0-6 2-14 6-20z" fill="#c8102e"/></svg><span>Paint</span></div><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l4-12L32 8l8 8-20 20z" fill="#fcd116"/><path d="M8 40l4-12 8 8z" fill="#f2e8d2"/><circle cx="9" cy="39" r="2" fill="#111"/></svg><span>Draw</span></div><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-6 0-10 5-10 11 0 4 2 7 5 9l-3 16h16l-3-16c3-2 5-5 5-9 0-6-4-11-10-11z" fill="#d9a066"/></svg><span>Sculpt</span></div><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8h16v4c0 4 8 8 8 18 0 8-7 12-16 12S8 38 8 30c0-10 8-14 8-18z" fill="#c8102e"/><path d="M10 28h28" stroke="#fcd116" stroke-width="3"/></svg><span>Ceramics</span></div><div class="med"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="24" rx="5" fill="#8b4a22"/><path d="M18 14v-4h12v4" stroke="#8b4a22" stroke-width="4" fill="none"/><path d="M12 24h24" stroke="#fcd116" stroke-width="2" stroke-dasharray="3 3"/></svg><span>Leather</span></div><div class="med go"><b>→</b></div><div class="med dig"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="26" rx="3" fill="#006b3f"/><path d="M14 30l8-10 6 7 4-4 6 7z" fill="#fcd116"/><rect x="18" y="37" width="12" height="3" fill="#006b3f"/></svg><span>Digital</span></div></div>
       </div>
       <div class="r" style="display:grid;gap:.6em">
-        <div class="map" role="img" aria-label="54 squares, one for each African country"><i style="animation-delay:0.60s"></i><i style="animation-delay:0.64s"></i><i style="animation-delay:0.67s"></i><i style="animation-delay:0.70s"></i><i style="animation-delay:0.74s"></i><i style="animation-delay:0.78s"></i><i style="animation-delay:0.81s"></i><i style="animation-delay:0.84s"></i><i style="animation-delay:0.88s"></i><i style="animation-delay:0.92s"></i><i style="animation-delay:0.95s"></i><i style="animation-delay:0.98s"></i><i style="animation-delay:1.02s"></i><i style="animation-delay:1.06s"></i><i style="animation-delay:1.09s"></i><i style="animation-delay:1.12s"></i><i style="animation-delay:1.16s"></i><i style="animation-delay:1.20s"></i><i style="animation-delay:1.23s"></i><i style="animation-delay:1.27s"></i><i style="animation-delay:1.30s"></i><i style="animation-delay:1.33s"></i><i style="animation-delay:1.37s"></i><i style="animation-delay:1.41s"></i><i style="animation-delay:1.44s"></i><i style="animation-delay:1.48s"></i><i style="animation-delay:1.51s"></i><i style="animation-delay:1.54s"></i><i style="animation-delay:1.58s"></i><i style="animation-delay:1.62s"></i><i style="animation-delay:1.65s"></i><i style="animation-delay:1.69s"></i><i style="animation-delay:1.72s"></i><i style="animation-delay:1.75s"></i><i style="animation-delay:1.79s"></i><i style="animation-delay:1.83s"></i><i style="animation-delay:1.86s"></i><i style="animation-delay:1.90s"></i><i style="animation-delay:1.93s"></i><i style="animation-delay:1.97s"></i><i style="animation-delay:2.00s"></i><i style="animation-delay:2.04s"></i><i style="animation-delay:2.07s"></i><i style="animation-delay:2.10s"></i><i style="animation-delay:2.14s"></i><i style="animation-delay:2.18s"></i><i style="animation-delay:2.21s"></i><i style="animation-delay:2.25s"></i><i style="animation-delay:2.28s"></i><i style="animation-delay:2.31s"></i><i style="animation-delay:2.35s"></i><i style="animation-delay:2.39s"></i><i style="animation-delay:2.42s"></i><i style="animation-delay:2.46s"></i></div>
+        <div class="mapw"><div class="map" aria-label="54 squares, one for each African country. Tap one to see a piece."><i style="animation-delay:0.60s"></i><i style="animation-delay:0.64s"></i><i style="animation-delay:0.67s"></i><i style="animation-delay:0.70s"></i><i style="animation-delay:0.74s"></i><i style="animation-delay:0.78s"></i><i style="animation-delay:0.81s"></i><i style="animation-delay:0.84s"></i><i style="animation-delay:0.88s"></i><i style="animation-delay:0.92s"></i><i style="animation-delay:0.95s"></i><i style="animation-delay:0.98s"></i><i style="animation-delay:1.02s"></i><i style="animation-delay:1.06s"></i><i style="animation-delay:1.09s"></i><i style="animation-delay:1.12s"></i><i style="animation-delay:1.16s"></i><i style="animation-delay:1.20s"></i><i style="animation-delay:1.23s"></i><i style="animation-delay:1.27s"></i><i style="animation-delay:1.30s"></i><i style="animation-delay:1.33s"></i><i style="animation-delay:1.37s"></i><i style="animation-delay:1.41s"></i><i style="animation-delay:1.44s"></i><i style="animation-delay:1.48s"></i><i style="animation-delay:1.51s"></i><i style="animation-delay:1.54s"></i><i style="animation-delay:1.58s"></i><i style="animation-delay:1.62s"></i><i style="animation-delay:1.65s"></i><i style="animation-delay:1.69s"></i><i style="animation-delay:1.72s"></i><i style="animation-delay:1.75s"></i><i style="animation-delay:1.79s"></i><i style="animation-delay:1.83s"></i><i style="animation-delay:1.86s"></i><i style="animation-delay:1.90s"></i><i style="animation-delay:1.93s"></i><i style="animation-delay:1.97s"></i><i style="animation-delay:2.00s"></i><i style="animation-delay:2.04s"></i><i style="animation-delay:2.07s"></i><i style="animation-delay:2.10s"></i><i style="animation-delay:2.14s"></i><i style="animation-delay:2.18s"></i><i style="animation-delay:2.21s"></i><i style="animation-delay:2.25s"></i><i style="animation-delay:2.28s"></i><i style="animation-delay:2.31s"></i><i style="animation-delay:2.35s"></i><i style="animation-delay:2.39s"></i><i style="animation-delay:2.42s"></i><i style="animation-delay:2.46s"></i></div><div class="pick" aria-live="polite" hidden><img alt=""><span><b></b><i>Cycle I</i></span></div><small class="tapnote">Tap a square</small></div>
         <div class="big" style="font-size:calc(var(--big)*.6)">54<small>countries, one real day each. That's Cycle I. Cycle II? Who knows. I already surprised myself.</small></div>
         <nav class="links"><a href="https://benkum.art">See every piece at benkum.art ↗</a></nav>
       </div>
@@ -471,7 +531,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
     <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="c mid nx">
       <div class="r nxhead">
-        <div class="when">Next stop · 2027</div>
+        <div class="when">Next stop · 2027 <span class="sysok"><i style="--sc:#5be37d"></i><i style="--sc:var(--gold)"></i><i style="--sc:var(--otu)"></i>All three systems on</span></div>
         <h2>Build systems <em>that scale.</em></h2>
       </div>
       <div class="hat3">
@@ -483,7 +543,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
         <article class="h3 school">
           <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8L2 18l22 10 22-10z" fill="currentColor"/><path d="M11 23v9c0 3 6 7 13 7s13-4 13-7v-9l-13 6z" fill="currentColor" opacity=".75"/></svg><span>School</span></div>
           <b class="h3t">BS, Industrial &amp; Systems Engineering.</b>
-          <ul><li>Engineering Standing by Fall 2027</li><li>Finish the calculus and physics it needs</li><li>Apply to Double Owl (BS + MS)</li></ul>
+          <ul><li>Engineering Standing by Fall 2027</li><li>Spring: Calculus I, MATLAB, Engineering Graphics, ISYE Lab</li><li>Apply to Double Owl (BS + MS)</li></ul>
           <i class="h3f">Graduating Spring 2029</i>
         </article>
         <article class="h3 make">
@@ -530,8 +590,6 @@ function show(i){
   const nx=slides[(i+1)%slides.length];vids(nx).forEach(v=>{if(!v.src){v.src=v.dataset.src;v.preload="auto"}});
   bl.forEach((b,k)=>{b.classList.toggle("done",k<i);b.firstChild.style.width=k<i?"100%":"0"});
   elapsed=0;t0=performance.now();
-  if(s.querySelector("#load"))setTimeout(()=>{document.getElementById("load").style.width="9%"},400);
-  else{const l=document.getElementById("load");l.style.width="0"}
   try{history.replaceState(null,"","#"+(i+1))}catch(e){}
   if(i>0)document.getElementById("hint").style.opacity="0";
 }
@@ -552,14 +610,14 @@ document.getElementById("again").addEventListener("click",()=>show(0));
 
 /* hold anywhere to pause, like stories */
 let holdT=0,held=false;
-deck.addEventListener("pointerdown",e=>{if(e.target.closest("a,#ctl,.tabs,.reveal,.film,.again"))return;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
+deck.addEventListener("pointerdown",e=>{if(e.target.closest("a,#ctl,.tabs,.reveal,.film,.again,.panel,.case,.mapw,.hold"))return;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
 const up=()=>{clearTimeout(holdT);if(held){held=false;setPause(false)}};
 deck.addEventListener("pointerup",up);deck.addEventListener("pointercancel",up);
 deck.addEventListener("click",e=>{if(held)e.stopPropagation()},true);
 /* swipe */
 let sx=0,sy=0;
 deck.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-deck.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1))}},{passive:true});
+deck.addEventListener("touchend",e=>{if(e.target.closest&&e.target.closest(".case,.hold,.panel"))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1))}},{passive:true});
 /* keys and TV remotes */
 addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest('[role=tab]')&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))return;
@@ -576,6 +634,51 @@ function pick(i){tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);docu
 tabs.forEach((t,i)=>{t.addEventListener("click",e=>{e.stopPropagation();pick(i)});t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(i+(e.key==="ArrowRight"?1:2))%3;pick(n);tabs[n].focus()}})});
 rv.addEventListener("click",e=>{e.stopPropagation();pick((+rv.dataset.s+1)%3)});
 document.querySelectorAll(".slide a,.again").forEach(a=>a.addEventListener("click",e=>e.stopPropagation()));
+
+
+/* ---- interactive layer ---- */
+const stopC=e=>e.stopPropagation();
+function bump(){elapsed=0;t0=performance.now()}
+/* 1. power-up switches */
+const boot=document.querySelector("[data-boot]"),sws=[...boot.querySelectorAll(".sw")],pst=boot.querySelector(".pstat");
+function resetBoot(){sws.forEach(b=>b.setAttribute("aria-checked","false"));boot.classList.remove("powered");boot.dataset.dur="0";pst.textContent="Flip all three to power up my 2026"}
+sws.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const on=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",on);
+  const n=sws.filter(x=>x.getAttribute("aria-checked")==="true").length;
+  if(n===3){boot.classList.add("powered");pst.textContent="All systems on. Starting my 2026…";boot.dataset.dur="2.4";bump()}
+  else{boot.classList.remove("powered");boot.dataset.dur="0";pst.textContent=n?`${n} of 3 on`:"Flip all three to power up my 2026"}}));
+/* 2. drag the lens */
+const cs=document.querySelector(".case"),lens=cs.querySelector(".lens"),clues=[...cs.querySelectorAll(".clue")];let lensT=0,drag=false;
+function hit(c){if(c.classList.contains("hit"))return;c.classList.add("hit");bump()}
+function caseReset(){clearTimeout(lensT);cs.classList.remove("manual");cs.classList.add("wait");clues.forEach(c=>c.classList.remove("hit"));lens.style.left="";lens.style.top="";
+  lensT=setTimeout(()=>{if(!cs.classList.contains("manual"))cs.classList.remove("wait")},4000)}
+function goManual(){clearTimeout(lensT);cs.classList.add("manual");cs.classList.remove("wait")}
+function moveLens(e){const r=cs.getBoundingClientRect(),lw=lens.getBoundingClientRect().width;
+  const x=e.clientX-r.left,y=e.clientY-r.top;lens.style.left=((x-lw*.1)/r.width*100)+"%";lens.style.top=((y)/r.height*100)+"%";
+  const lr=lens.getBoundingClientRect(),cx=lr.left+lr.width*.4,cy=lr.top+lr.height*.4;
+  clues.forEach(c=>{const q=c.getBoundingClientRect();if(cx>q.left&&cx<q.right&&cy>q.top&&cy<q.bottom)hit(c)})}
+lens.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();goManual();drag=true;try{lens.setPointerCapture(e.pointerId)}catch(_){};moveLens(e)});
+lens.addEventListener("pointermove",e=>{if(drag)moveLens(e)});
+lens.addEventListener("pointerup",()=>{drag=false});lens.addEventListener("pointercancel",()=>{drag=false});
+cs.addEventListener("click",stopC);
+clues.forEach(c=>{c.addEventListener("click",e=>{e.stopPropagation();goManual();hit(c)});c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();goManual();hit(c)}})});
+/* 3. tap the map */
+const mapw=document.querySelector(".mapw"),mp=mapw.querySelector(".map"),pickEl=mapw.querySelector(".pick");let pickT=0,pk=0;
+const title=s=>s.split("-").map((w,i)=>(i&&["to","a","the","of","without"].includes(w))?w:w[0].toUpperCase()+w.slice(1)).join(" ");
+mp.addEventListener("click",e=>{e.stopPropagation();const sq=e.target.closest("i");if(!sq)return;mp.querySelectorAll(".lit").forEach(x=>x.classList.remove("lit"));sq.classList.add("lit");
+  const slug=PIECES[pk++%PIECES.length];pickEl.querySelector("img").src=`assets/${slug}.webp`;pickEl.querySelector("b").textContent=title(slug);pickEl.hidden=false;
+  clearTimeout(pickT);pickT=setTimeout(()=>{pickEl.hidden=true;sq.classList.remove("lit")},2600);bump()});
+mapw.addEventListener("click",stopC);
+/* 4. hold for a systems check */
+const hold=document.querySelector(".hold"),ring=hold.querySelector(".ring"),hl=hold.querySelector(".hl"),job=hold.closest(".slide");let hp=0,hraf=0,hlast=0;
+function hdone(){cancelAnimationFrame(hraf);ring.style.setProperty("--p",100);job.classList.add("checked");hl.textContent="All systems steady";bump()}
+function hstep(now){hp+= (now-hlast)/12;hlast=now;ring.style.setProperty("--p",Math.min(100,hp));if(hp>=100)return hdone();hraf=requestAnimationFrame(hstep)}
+function hstart(e){if(job.classList.contains("checked"))return;e.preventDefault();e.stopPropagation();hlast=performance.now();hraf=requestAnimationFrame(hstep);bump()}
+function hstop(){if(job.classList.contains("checked"))return;cancelAnimationFrame(hraf);hp=0;ring.style.setProperty("--p",0)}
+hold.addEventListener("pointerdown",hstart);hold.addEventListener("pointerup",hstop);hold.addEventListener("pointerleave",hstop);hold.addEventListener("pointercancel",hstop);
+hold.addEventListener("click",e=>{e.stopPropagation();if(e.detail===0)hdone()});
+function jobReset(){cancelAnimationFrame(hraf);hp=0;ring.style.setProperty("--p",0);job.classList.remove("checked");hl.textContent="Hold to run a systems check"}
+/* reset each interactive slide when it comes on screen */
+const _show=show;show=function(i){_show(i);const s=slides[cur];if(s===boot)resetBoot();if(s.contains(cs))caseReset();if(s===job)jobReset();if(!s.contains(mp)){pickEl.hidden=true}};
 
 const start=parseInt(location.hash.slice(1),10);
 show(Number.isFinite(start)&&start>0?start-1:0);
