@@ -229,6 +229,11 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 @media (prefers-reduced-motion:reduce){.ahpics figure{opacity:1!important;animation:none!important}}
 @media (max-aspect-ratio:1/1){.ahpics{grid-template-columns:repeat(2,minmax(0,1fr))}.ahpics figure img{aspect-ratio:4/3!important}}
 @media (min-aspect-ratio:1/1){.ahpics figure img{aspect-ratio:auto!important;height:min(34svh,300px)!important}}
+.honor{display:inline-flex;align-items:center;gap:.6em;justify-self:start;padding:.45em .9em .45em .55em;border-radius:14px;background:#0c0d10d9;border:1px solid #e8b44a88;color:var(--gold);box-shadow:0 0 24px #e8b44a22}
+.honor svg{width:clamp(30px,calc(var(--u)*4.4),58px);height:auto}.honor span{display:grid;line-height:1.1}.honor b{color:#fff;font-weight:900;font-size:.85em}.honor i{font-style:normal;font-weight:800;font-size:.6em;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.slide.on .honor{animation:pop .5s ease-out .5s backwards}.slide.on .honor svg{animation:breathe 2.4s ease-in-out 1.2s infinite}
+@media (max-aspect-ratio:1/1){.honor{padding:.3em .7em .3em .4em}.honor svg{width:28px}.honor b{font-size:.72em}.honor i{font-size:.52em}}
+@media (max-aspect-ratio:1/1){[aria-label="Kennesaw State"] .terms{height:50px}[aria-label="Kennesaw State"] .c>div{gap:.55em!important}[aria-label="Kennesaw State"] .c{gap:.6em}[aria-label="Kennesaw State"] .cgroup{gap:.25em}[aria-label="Kennesaw State"] .chips span{padding-top:.25em;padding-bottom:.25em}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -320,6 +325,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
       <div class="r" style="display:grid;gap:.5em">
         <div class="when">Kennesaw State · Engineering path</div>
         <div class="big" style="font-size:calc(var(--big)*.7)">43<small>credits earned in 2026, alongside <span class="life">life<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c18-6 40-7 60-3s28 3 36-2"/></svg></span>.</small></div>
+        <div class="honor"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 4h18l-4 14H19z" fill="#c8102e"/><path d="M19 4h10l-2 14h-6z" fill="#e8b44a" opacity=".55"/><circle cx="24" cy="31" r="13" fill="currentColor"/><path d="M24 22.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#111"/></svg><span><b>President's List</b><i>Spring 2026</i></span></div>
       </div>
       <div class="r" style="display:grid;gap:.9em">
         <div class="terms" role="img" aria-label="Credits by term: Spring 18, Summer 6, Fall 16, plus 3 by exam">
