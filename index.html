@@ -163,6 +163,10 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
 .tabs button b{font-weight:400;margin-right:.2em}
 @media (max-aspect-ratio:1/1){.map{grid-template-columns:repeat(18,1fr);gap:3px;max-width:none}.bgrid img{aspect-ratio:1}}
 @media (prefers-reduced-motion:reduce){.med,.bgrid img{opacity:1!important;animation:none!important}.map i{animation:none!important;background:var(--gold)!important}}
+.life{position:relative;display:inline-block;font-family:"Segoe Script","Snell Roundhand","Bradley Hand","Brush Script MT",cursive;font-weight:700;font-size:1.55em;line-height:1;color:var(--gold);transform:rotate(-6deg);padding:0 .08em;margin-left:.08em}
+.life svg{position:absolute;left:0;right:0;bottom:-.18em;width:100%;height:.35em;overflow:visible}.life path{fill:none;stroke:#c8102e;stroke-width:3;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120}
+.slide.on .life path{animation:draw .7s 1s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.life path{stroke-dashoffset:0;animation:none!important}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -340,7 +344,7 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
     <div class="c mid split">
       <div class="r" style="display:grid;gap:.5em">
         <div class="when">Kennesaw State · Engineering path</div>
-        <div class="big" style="font-size:calc(var(--big)*.7)">43<small>credits earned in 2026, alongside work.</small></div>
+        <div class="big" style="font-size:calc(var(--big)*.7)">43<small>credits earned in 2026, alongside <span class="life">life<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c18-6 40-7 60-3s28 3 36-2"/></svg></span>.</small></div>
       </div>
       <div class="r" style="display:grid;gap:.9em">
         <div class="terms" role="img" aria-label="Credits by term: Spring 18, Summer 6, Fall 16, plus 3 by exam">
