@@ -184,7 +184,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 .yk{color:var(--gold);font-weight:900}
 @media (prefers-reduced-motion:reduce){.sparks{display:none}.mil{animation:none!important}}
 .dots i{font-style:normal;opacity:.2}.slide.on .dots i{animation:dot 1.4s infinite}.slide.on .dots i:nth-child(2){animation-delay:.2s}.slide.on .dots i:nth-child(3){animation-delay:.4s}@keyframes dot{0%,60%,100%{opacity:.2}30%{opacity:1}}
-@media (max-aspect-ratio:1/1){.yr{inset:9% 0 auto 0;font-size:27vw;-webkit-text-stroke:1.5px #e8b44a33}.goal{padding:.5em .2em}.goal svg{width:24px}[aria-label="2027"] .links{font-size:.75em;gap:0 .9em}[aria-label="2027"] .links a{min-height:36px}[aria-label="2027"] .c{gap:.75em}[aria-label="2027"] .c>div{gap:.6em!important}}
+@media (max-aspect-ratio:1/1){.yr{inset:9% 0 auto 0;font-size:27vw;-webkit-text-stroke:1.5px #e8b44a33}.goal{padding:.5em .2em}.goal svg{width:24px}[aria-label="2027"] .links{font-size:.75em;gap:0 .9em}[aria-label="2027"] .links a{min-height:36px}[aria-label="2027"] .c{gap:.75em}}
 /* chapter accents, matched to the cover */
 .ebc .when,.ebc h2 em,.ebc .big,.ebc .stat b{color:var(--ebc)}.ebc .links a{color:var(--ebc)}
 .mj .when,.mj h2 em,.mj .big,.mj .stat b{color:var(--mj)}.mj .links a{color:var(--mj)}
@@ -204,6 +204,21 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 @media (prefers-reduced-motion:reduce){.pulse path{stroke-dashoffset:0;animation:none!important}.ahpics img{opacity:1!important;animation:none!important}.vital svg{animation:none!important}}
 @media (max-aspect-ratio:1/1){[aria-label="The job"] .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px}[aria-label="The job"] .badge{padding:.6em .4em;border-radius:14px;max-width:none}[aria-label="The job"] .badge b{font-size:calc(var(--t2)*.9)}[aria-label="The job"] .badge span{font-size:.62em}[aria-label="The job"] .badge i{font-size:.6em}[aria-label="The job"] .c{gap:.7em}[aria-label="The job"] .c>div{gap:.5em!important}.pulse{height:22px}}
 @media (min-aspect-ratio:1/1){[aria-label="The job"] .badges{display:grid;grid-template-columns:1fr;gap:12px}[aria-label="The job"] .badge{max-width:none}[aria-label="The job"] .badge b{font-size:calc(var(--t2)*.85)}}
+.nx{display:grid;gap:clamp(10px,calc(var(--u)*1.8),28px);align-content:center}
+.nxhead{display:grid;gap:.3em}
+.hat3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,calc(var(--u)*1.6),24px)}
+.h3{--hc:var(--gold);display:grid;align-content:start;gap:.45em;padding:clamp(12px,calc(var(--u)*2),26px);border-radius:18px;background:#0c0d10d9;border:1px solid color-mix(in srgb,var(--hc) 45%,transparent);box-shadow:inset 0 3px 0 var(--hc)}
+.h3.work{--hc:#5be37d}.h3.school{--hc:var(--gold)}.h3.make{--hc:var(--otu)}
+.h3top{display:flex;align-items:center;gap:.45em;color:var(--hc);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.62em}
+.h3top svg{width:clamp(22px,calc(var(--u)*3.2),44px);height:auto}
+.h3t{font-size:.95em;line-height:1.15;font-weight:900}
+.h3 ul{list-style:none;margin:0;padding:0;display:grid;gap:.3em;font-size:.68em;color:#ffffffc8;font-weight:700}
+.h3 li{display:flex;gap:.5em;align-items:baseline}.h3 li::before{content:"";flex:none;width:.5em;height:.5em;border-radius:2px;background:var(--hc);transform:translateY(-.05em)}
+.h3f{font-style:normal;font-size:.62em;font-weight:900;color:var(--hc);text-transform:uppercase;letter-spacing:.1em}
+.h3 .mil{display:inline;font-size:1em}
+.slide.on .h3{animation:pop .45s ease-out backwards}.slide.on .h3:nth-child(1){animation-delay:.25s}.slide.on .h3:nth-child(2){animation-delay:.45s}.slide.on .h3:nth-child(3){animation-delay:.65s}
+.nxfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em 1.2em}
+@media (max-aspect-ratio:1/1){.hat3{grid-template-columns:1fr;gap:8px}.h3{grid-template-columns:auto 1fr;column-gap:.6em;row-gap:.25em;padding:10px 12px;border-radius:14px}.h3top{grid-row:span 3;flex-direction:column;justify-content:flex-start;font-size:.5em;gap:.3em;width:4.6em}.h3top svg{width:24px}.h3t{font-size:.78em}.h3 ul{font-size:.6em;gap:.15em}.h3f{font-size:.52em;grid-column:2}.nx{gap:10px}.nxfoot{display:grid;gap:8px}.nxfoot .links{font-size:.7em;gap:0 .9em}.nxfoot .links a{min-height:32px}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -433,22 +448,33 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
     <div class="bg quiet"><img class="kb" src="assets/the-shine-holds.webp" alt=""></div>
     <div class="yr" aria-hidden="true">2027</div>
     <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="c mid split">
-      <div class="r" style="display:grid;gap:.8em">
+    <div class="c mid nx">
+      <div class="r nxhead">
         <div class="when">Next stop · 2027</div>
-        <h2 class="goalh"><span class="mil">1 Million</span> <em>everything.</em></h2>
-        <div class="goals">
-        <div class="goal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24s8-13 20-13 20 13 20 13-8 13-20 13S4 24 4 24z" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg><b>1 million</b><span>views</span></div>
-        <div class="goal"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8" fill="currentColor"/><path d="M8 42c2-10 9-14 16-14s14 4 16 14z" fill="currentColor"/></svg><b>1 million</b><span>subscribers</span></div>
-        <div class="goal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 13 14 1.5-10.5 9.5 3 14L24 35l-12.5 7 3-14L4 18.5 18 17z" fill="currentColor"/></svg><b>1 million</b><span>everything</span></div>
+        <h2>Build systems <em>that scale.</em></h2>
       </div>
+      <div class="hat3">
+        <article class="h3 work">
+          <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="7"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></g></svg><span>Work</span></div>
+          <b class="h3t">Process automation in critical facilities.</b>
+          <ul><li>SC-900 security certification</li><li>PL-900 Power Platform</li><li>First Power Automate flows</li></ul>
+        </article>
+        <article class="h3 school">
+          <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8L2 18l22 10 22-10z" fill="currentColor"/><path d="M11 23v9c0 3 6 7 13 7s13-4 13-7v-9l-13 6z" fill="currentColor" opacity=".75"/></svg><span>School</span></div>
+          <b class="h3t">BS, Industrial &amp; Systems Engineering.</b>
+          <ul><li>Engineering Standing by Fall 2027</li><li>Finish the calculus and physics it needs</li><li>Apply to Double Owl (BS + MS)</li></ul>
+          <i class="h3f">Graduating Spring 2029</i>
+        </article>
+        <article class="h3 make">
+          <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M20 17l11 7-11 7z" fill="currentColor"/></svg><span>Creator</span></div>
+          <b class="h3t"><span class="mil">1 Million</span> everything.</b>
+          <ul><li>1 million views</li><li>1 million subscribers</li><li><b class="yk">Yɛn kɔ.</b></li></ul>
+        </article>
       </div>
-      <div class="r" style="display:grid;gap:.8em">
-        <div style="display:grid;gap:.4em"><div class="load" role="progressbar" aria-label="Loading 2027"><i id="load"></i></div><span class="dim" style="font-size:.75em">Loading 2027…</span></div>
-        <q>I'm trying to get to 1 million views, 1 million subs, 1 million everything. <b class="yk">Yɛn kɔ.</b><cite>Kwame Asiedu</cite></q>
+      <div class="r nxfoot">
         <nav class="links" aria-label="Find my work">
         <a href="https://benkum.art">benkum.art</a><a href="https://www.youtube.com/@otubam">There Goes Otubam!</a><a href="https://www.youtube.com/@everyboxchecked">Every Box Checked</a><a href="https://www.youtube.com/@mocha_jaabi">Mocha &amp; Jaabi</a><a href="https://www.instagram.com/benkum.art/">Instagram</a><a href="https://linkedin.com/in/kwameasi">LinkedIn</a>
-      </nav>
+        </nav>
         <button type="button" class="again" id="again">Play my year again ↺</button>
       </div>
     </div>
