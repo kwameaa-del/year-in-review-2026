@@ -219,6 +219,16 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 .slide.on .h3{animation:pop .45s ease-out backwards}.slide.on .h3:nth-child(1){animation-delay:.25s}.slide.on .h3:nth-child(2){animation-delay:.45s}.slide.on .h3:nth-child(3){animation-delay:.65s}
 .nxfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em 1.2em}
 @media (max-aspect-ratio:1/1){.hat3{grid-template-columns:1fr;gap:8px}.h3{grid-template-columns:auto 1fr;column-gap:.6em;row-gap:.25em;padding:10px 12px;border-radius:14px}.h3top{grid-row:span 3;flex-direction:column;justify-content:flex-start;font-size:.5em;gap:.3em;width:4.6em}.h3top svg{width:24px}.h3t{font-size:.78em}.h3 ul{font-size:.6em;gap:.15em}.h3f{font-size:.52em;grid-column:2}.nx{gap:10px}.nxfoot{display:grid;gap:8px}.nxfoot .links{font-size:.7em;gap:0 .9em}.nxfoot .links a{min-height:32px}}
+.ahpics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,calc(var(--u)*1.4),20px);max-width:1000px}
+.ahpics figure{margin:0;display:grid;gap:.4em;opacity:0}
+.ahpics figure img{width:100%!important;opacity:1!important;animation:none!important}
+.ahpics figcaption{display:grid;gap:.1em;line-height:1.15}.ahpics figcaption b{font-size:.72em;font-weight:900}.ahpics figcaption span{font-size:.6em;color:#ffffffb0;font-weight:700}
+.ahpics figure:nth-child(1) b{color:var(--gold)}.ahpics figure:nth-child(2) b{color:var(--otu)}.ahpics figure:nth-child(3) b{color:var(--ebc)}.ahpics figure:nth-child(4) b{color:var(--mj)}
+.ahpics figure:nth-child(1) img{border-color:var(--gold)}.ahpics figure:nth-child(2) img{border-color:var(--otu)}.ahpics figure:nth-child(3) img{border-color:var(--ebc)}.ahpics figure:nth-child(4) img{border-color:var(--mj)}
+.slide.on .ahpics figure{animation:pop .4s ease-out forwards}.slide.on .ahpics figure:nth-child(2){animation-delay:.15s}.slide.on .ahpics figure:nth-child(3){animation-delay:.3s}.slide.on .ahpics figure:nth-child(4){animation-delay:.45s}
+@media (prefers-reduced-motion:reduce){.ahpics figure{opacity:1!important;animation:none!important}}
+@media (max-aspect-ratio:1/1){.ahpics{grid-template-columns:repeat(2,minmax(0,1fr))}.ahpics figure img{aspect-ratio:4/3!important}}
+@media (min-aspect-ratio:1/1){.ahpics figure img{aspect-ratio:auto!important;height:min(34svh,300px)!important}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -342,13 +352,18 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
       </div>
     </div>
   </section>
-  <section class="slide" data-dur="5" aria-label="After hours">
+  <section class="slide" data-dur="8" aria-label="After hours">
     <div class="bg" style="filter:brightness(.45) saturate(.8)"><div class="wall" id="wall2"></div></div>
     <div class="c mid">
       <div class="when r">Outside work and school</div>
       <h2 class="r ah">After <em>hours.</em></h2>
-      <p class="r" style="font-size:var(--b);color:#ffffffc0">What I build for fun.</p>
-      <div class="ahpics r" aria-hidden="true"><img src="assets/what-stayed-open.webp" alt=""><img src="assets/door.jpg" alt=""><img src="assets/sparkle.jpg" alt=""><img src="assets/sandwich.jpg" alt=""></div>
+      <p class="r" style="font-size:var(--b);color:#ffffffc0">From scratch, I built an art brand and three animated YouTube channels.</p>
+      <div class="ahpics r">
+        <figure><img src="assets/what-stayed-open.webp" alt="A Benkum Art piece"><figcaption><b>Benkum Art</b><span>Art from real stories</span></figcaption></figure>
+        <figure><img src="assets/door.jpg" alt="Otubam in an elevator"><figcaption><b>There Goes Otubam!</b><span>No-dialogue comedy</span></figcaption></figure>
+        <figure><img src="assets/sparkle.jpg" alt="A shop scene from Every Box Checked"><figcaption><b>Every Box Checked</b><span>A town that follows every rule</span></figcaption></figure>
+        <figure><img src="assets/sandwich.jpg" alt="Mocha and Jaabi's sandwich game"><figcaption><b>Mocha &amp; Jaabi</b><span>Two cats, one scoreboard</span></figcaption></figure>
+      </div>
     </div>
   </section>
   <section class="slide" data-dur="9" aria-label="Looking for something">
