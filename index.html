@@ -168,6 +168,7 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
 .life svg{position:absolute;left:0;right:0;bottom:-.18em;width:100%;height:.35em;overflow:visible}.life path{fill:none;stroke:#c8102e;stroke-width:3;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120}
 .slide.on .life path{animation:draw .7s 1s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.life path{stroke-dashoffset:0;animation:none!important}}
+a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:.35em 0;margin:-.35em 0}a.inl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -390,9 +391,9 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
     <div class="c mid split">
       <div class="r"><div class="when">What didn't work, and what worked differently</div><h2>Rebuilt, <em>not patched.</em></h2></div>
       <ul class="list r">
-        <li><b>♥</b><div>Passion first<span>There Goes Otubam!</span></div></li>
-        <li><b>↗</b><div>Numbers lagged, so I experimented<span>Mocha &amp; Jaabi. It stuck.</span></div></li>
-        <li><b>⇄</b><div>Out of my lane, on purpose<span>Every Box Checked</span></div></li>
+        <li><b>♥</b><div>Passion first<span><a class="inl" href="https://www.youtube.com/@Otubam">There Goes Otubam! ↗</a></span></div></li>
+        <li><b>↗</b><div>Numbers lagged, so I experimented<span><a class="inl" href="https://www.youtube.com/@mocha_jaabi">Mocha &amp; Jaabi ↗</a> It stuck.</span></div></li>
+        <li><b>⇄</b><div>Out of my lane, on purpose<span><a class="inl" href="https://www.youtube.com/@everyboxchecked">Every Box Checked ↗</a></span></div></li>
         <li><b>→</b><div>Shop before audience<span>Closed my art shop. My own site sells direct.</span></div></li>
       </ul>
     </div>
