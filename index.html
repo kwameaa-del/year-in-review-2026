@@ -275,7 +275,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 .tapnote svg{width:1.4em;height:1.4em}
 .slide.on .tapnote{animation:breathe 1.6s ease-in-out infinite}
 .mapw.used .tapnote{animation:none;opacity:.55;box-shadow:none}
-.hand{position:absolute;z-index:3;width:clamp(30px,calc(var(--u)*4.5),52px);height:auto;pointer-events:none;filter:drop-shadow(0 4px 8px #000c);opacity:0;transform:translate(-30%,-10%)}
+.hand{position:absolute;z-index:3;transition:left .35s ease,top .35s ease,opacity .3s;width:clamp(30px,calc(var(--u)*4.5),52px);height:auto;pointer-events:none;filter:drop-shadow(0 4px 8px #000c);opacity:0;transform:translate(-30%,-10%)}
 .slide.on .mapw:not(.used) .hand.go{opacity:1;animation:press 1.3s ease-in-out infinite}
 @keyframes press{0%,100%{transform:translate(-30%,10%)}45%,55%{transform:translate(-30%,-12%) scale(.9)}}
 .map i.ping::after{content:"";position:absolute;inset:-4px;border-radius:5px;border:2px solid #fff;animation:ripple 1.3s ease-out infinite;pointer-events:none}
@@ -332,6 +332,17 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 [aria-label="2027"].allon h2 em{text-shadow:0 0 30px #e8b44a99}
 @media (prefers-reduced-motion:reduce){.h3.lit,.slide.on .h3 .pwr{animation:none!important}}
 @media (min-aspect-ratio:1/1){.mapw .map{grid-area:1/1}.pick{grid-area:1/1;position:relative;bottom:auto;left:auto;align-self:center;justify-self:center}}
+.y7cta{position:absolute;z-index:4;left:50%;top:0;transform:translate(-50%,-38%);white-space:nowrap;display:inline-flex;align-items:center;gap:.45em;font-size:.62em;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#0b0c0f;background:var(--gold);padding:.35em .8em .35em .55em;border-radius:99px;box-shadow:0 0 0 3px #0b0c0f,0 0 22px #e8b44acc;transition:opacity .4s}
+.y7cta svg{width:1.5em;height:1.5em}
+.slide.on .y7cta{animation:bob2 1s ease-in-out infinite}@keyframes bob2{50%{scale:1.07}}
+[aria-label="2027"].allon .y7cta{opacity:0;animation:none;pointer-events:none}
+.hat3{position:relative}
+.y7hand{opacity:0;transition:left .45s ease,top .45s ease,opacity .3s}
+.slide.on [aria-label="2027"] .y7hand.go,.slide.on .y7hand.go{opacity:1;animation:press 1.3s ease-in-out infinite}
+[aria-label="2027"].allon .y7hand{opacity:0!important;animation:none!important}
+.slide.on .h3:not(.lit) .pwr{animation:breathe 1.6s ease-in-out infinite;background:#ffffff1a;color:#fff;border-color:#fff}
+@media (prefers-reduced-motion:reduce){.y7cta,.y7hand{animation:none!important}}
+@media (max-aspect-ratio:1/1){.y7cta{transform:translate(-50%,-25%);font-size:.56em}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -597,7 +608,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
         <div class="when">Next stop · 2027 <span class="sysok"><i style="--sc:#5be37d"></i><i style="--sc:var(--gold)"></i><i style="--sc:var(--otu)"></i><b class="systxt">All three systems on</b></span></div>
         <h2>Build systems <em>that scale.</em></h2>
       </div>
-      <div class="hat3">
+      <div class="hat3"><div class="y7cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5h-1c-2 0-3.3-.8-4.5-2.3L4.3 15a1.6 1.6 0 0 1 2.4-2.1L9 15z" fill="currentColor"/></svg><span>Tap all three cards to switch on 2027</span></div><svg class="hand y7hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5h-1c-2 0-3.3-.8-4.5-2.3L4.3 15a1.6 1.6 0 0 1 2.4-2.1L9 15z" fill="#fff" stroke="#0b0c0f" stroke-width="1.2"/></svg>
         <article class="h3 work" tabindex="0" role="button" aria-pressed="false">
           <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="7"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></g></svg><span>Work</span><span class="pwr">Switch on</span></div>
           <b class="h3t">Keep critical systems running, and make them smarter.</b>
@@ -730,15 +741,16 @@ const title=s=>s.split("-").map((w,i)=>(i&&["to","a","the","of","without"].inclu
 /* scatter cube colours */
 const CUBE=["#c8102e","#fcd116","#006b3f"],sqs=[...mp.children];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 sqs.forEach((q,i)=>{let c,t=0;do{c=CUBE[Math.floor(rnd()*3)];t++}while(t<20&&[i-1,i-9,i-18].some(j=>j>=0&&sqs[j].dataset.c===c));q.dataset.c=c;q.style.setProperty("--c",c)});
-const hand=mapw.querySelector(".hand"),cueSq=sqs[22];let cueT=0;
+const hand=mapw.querySelector(".hand");let cueSq=sqs[22],cueT=0,cueI=0;
 function openSq(sq){mp.querySelectorAll(".lit").forEach(x=>x.classList.remove("lit"));sq.classList.add("lit");
   const slug=PIECES[pk++%PIECES.length];pickEl.querySelector("img").src=`assets/${slug}.webp`;pickEl.querySelector("b").textContent=title(slug);pickEl.hidden=false;
   clearTimeout(pickT);pickT=setTimeout(()=>{pickEl.hidden=true;sq.classList.remove("lit")},2600);bump()}
 function placeHand(){const w=mapw.getBoundingClientRect(),q=cueSq.getBoundingClientRect();hand.style.left=(q.left-w.left+q.width/2)+"px";hand.style.top=(q.top-w.top+q.height/2)+"px"}
-function mapCue(){clearTimeout(cueT);mapw.classList.remove("used");hand.classList.remove("go");cueSq.classList.remove("ping");
-  cueT=setTimeout(()=>{placeHand();hand.classList.add("go");cueSq.classList.add("ping");cueT=setTimeout(()=>{if(!mapw.classList.contains("used"))openSq(cueSq)},1400)},2700)}
-mp.addEventListener("click",e=>{e.stopPropagation();const sq=e.target.closest("i");if(!sq)return;mapw.classList.add("used");cueSq.classList.remove("ping");clearTimeout(cueT);openSq(sq)});
-addEventListener("resize",()=>{if(hand.classList.contains("go"))placeHand()});
+function hop(){if(mapw.classList.contains("used"))return clearInterval(cueI);cueSq.classList.remove("ping");let n;do{n=sqs[Math.floor(Math.random()*sqs.length)]}while(n===cueSq);cueSq=n;placeHand();cueSq.classList.add("ping")}
+function mapCue(){clearTimeout(cueT);clearInterval(cueI);mapw.classList.remove("used");hand.classList.remove("go");sqs.forEach(q=>q.classList.remove("ping"));
+  cueT=setTimeout(()=>{placeHand();hand.classList.add("go");cueSq.classList.add("ping");cueT=setTimeout(()=>{if(!mapw.classList.contains("used")){openSq(cueSq);cueI=setInterval(hop,1300)}},1400)},2700)}
+mp.addEventListener("click",e=>{e.stopPropagation();const sq=e.target.closest("i");if(!sq)return;mapw.classList.add("used");sqs.forEach(q=>q.classList.remove("ping"));clearTimeout(cueT);clearInterval(cueI);openSq(sq)});
+addEventListener("resize",()=>{if(hand.classList.contains("go"))placeHand();if(y7h&&y7h.classList.contains("go"))y7hand()});
 mapw.addEventListener("click",stopC);
 /* 4. hold for a systems check */
 const hold=document.querySelector(".hold"),ring=hold.querySelector(".ring"),hl=hold.querySelector(".hl"),job=hold.closest(".slide");let hp=0,hraf=0,hlast=0;
@@ -761,14 +773,15 @@ function pzDemo(){if(pzTouched||pz.classList.contains("solved")||slides[cur]!==p
 function pzReset(){clearTimeout(pzAuto);pzN=0;pzTouched=false;pz.classList.remove("solved");pzS.dataset.dur="12";pzT.textContent="Tap my plan in order";pzB.forEach(b=>b.classList.remove("used","buzz","out"));pzL.forEach(l=>{l.textContent="";l.classList.remove("f")});pzAuto=setTimeout(pzDemo,5000)}
 /* 6. switch on 2027 */
 const y7=slides.find(x=>x.getAttribute("aria-label")==="2027"),y7c=[...y7.querySelectorAll(".h3")],y7d=[...y7.querySelectorAll(".sysok i")],y7t=y7.querySelector(".systxt");let y7T=0,y7Touched=false;
+const y7h=y7.querySelector(".y7hand");function y7hand(){const c=y7c.find(x=>!x.classList.contains("lit"));if(!c){y7h.classList.remove("go");return}const w=y7h.parentNode.getBoundingClientRect(),q=c.getBoundingClientRect();y7h.style.left=(q.left-w.left+q.width*.72)+"px";y7h.style.top=(q.top-w.top+Math.min(q.height*.55,90))+"px";y7h.classList.add("go")}
 function y7on(c){if(c.classList.contains("lit"))return;c.classList.add("lit");c.setAttribute("aria-pressed","true");c.querySelector(".pwr").textContent="On ✓";y7d[y7c.indexOf(c)].classList.add("lit");
-  const n=y7c.filter(x=>x.classList.contains("lit")).length;y7t.textContent=n===3?"All three systems on":`${n} of 3 systems on`;if(n===3)y7.classList.add("allon")}
+  const n=y7c.filter(x=>x.classList.contains("lit")).length;y7t.textContent=n===3?"All three systems on":`${n} of 3 systems on`;if(n===3)y7.classList.add("allon");y7hand()}
 y7c.forEach(c=>{c.addEventListener("click",e=>{e.stopPropagation();y7Touched=true;clearTimeout(y7T);y7on(c)});
   c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();y7Touched=true;clearTimeout(y7T);y7on(c)}})});
 function y7demo(){if(y7Touched||slides[cur]!==y7)return;const c=y7c.find(x=>!x.classList.contains("lit"));if(!c)return;y7on(c);y7T=setTimeout(y7demo,700)}
-function y7reset(){clearTimeout(y7T);y7Touched=false;y7.classList.remove("allon");y7c.forEach(c=>{c.classList.remove("lit");c.setAttribute("aria-pressed","false");c.querySelector(".pwr").textContent="Switch on"});y7d.forEach(d=>d.classList.remove("lit"));y7t.textContent="Tap each card to switch on 2027";y7T=setTimeout(y7demo,6000)}
+function y7reset(){clearTimeout(y7T);y7Touched=false;y7.classList.remove("allon");y7c.forEach(c=>{c.classList.remove("lit");c.setAttribute("aria-pressed","false");c.querySelector(".pwr").textContent="Switch on"});y7d.forEach(d=>d.classList.remove("lit"));y7t.textContent="0 of 3 systems on";y7h.classList.remove("go");setTimeout(()=>{if(slides[cur]===y7)y7hand()},900);y7T=setTimeout(y7demo,7000)}
 /* reset each interactive slide when it comes on screen */
-const _show=show;show=function(i){_show(i);const s=slides[cur];if(s===boot)resetBoot();if(s.contains(cs))caseReset();if(s===job)jobReset();if(s===pzS)pzReset();else clearTimeout(pzAuto);if(s===y7)y7reset();else clearTimeout(y7T);if(s.contains(mp))mapCue();else{pickEl.hidden=true;clearTimeout(cueT)}};
+const _show=show;show=function(i){_show(i);const s=slides[cur];if(s===boot)resetBoot();if(s.contains(cs))caseReset();if(s===job)jobReset();if(s===pzS)pzReset();else clearTimeout(pzAuto);if(s===y7)y7reset();else clearTimeout(y7T);if(s.contains(mp))mapCue();else{pickEl.hidden=true;clearTimeout(cueT);clearInterval(cueI)}};
 
 const start=parseInt(location.hash.slice(1),10);
 show(Number.isFinite(start)&&start>0?start-1:0);
