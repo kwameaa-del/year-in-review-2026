@@ -93,12 +93,13 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
 .pane{font-size:1em;min-height:6.6em}
 .pane[hidden]{display:none}
 .reveal{position:relative;z-index:1;aspect-ratio:3/2;border-radius:10px;overflow:hidden;width:100%;padding:0;border:0;background:#000;cursor:pointer;box-shadow:0 30px 90px #000c}
-.reveal img{width:100%;height:100%;object-fit:cover;transition:filter .9s,transform .9s;filter:blur(16px) brightness(.45);transform:scale(1.1)}
-.reveal[data-s="1"] img{filter:blur(7px) brightness(.7)}
+.reveal img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:filter .9s,transform .9s;filter:blur(16px) brightness(.45);transform:scale(1.1)}
+.reveal[data-s="1"] img{filter:none;transform:none}
 .reveal[data-s="2"] img{filter:none;transform:none}
 .reveal span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:112%;font-size:calc(var(--t2)*.55);line-height:1.1;text-align:center;padding:1em;transition:opacity .6s}
-.reveal[data-s="2"] span{opacity:0}
-@media (max-aspect-ratio:1/1){.reveal{max-height:30svh}}
+.reveal[data-s="1"] span,.reveal[data-s="2"] span{opacity:0}
+.miy{position:relative}.film{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;box-shadow:0 30px 90px #000c}.film[hidden],.reveal[hidden]{display:none}.slide.on video.film{pointer-events:auto}
+@media (max-aspect-ratio:1/1){.reveal{max-height:30svh}.film{max-height:30svh}}
 /* closing */
 .load{height:clamp(16px,calc(var(--u)*2.4),36px);border-radius:99px;background:#ffffff14;border:1px solid #ffffff2a;overflow:hidden}
 .load i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--otu));transition:width 3s cubic-bezier(.2,.7,.2,1)}
@@ -142,7 +143,7 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
   <section class="slide" data-dur="9" aria-label="Four hats">
     <div class="bg quiet"><img class="kb" src="assets/second-wind.webp" alt=""></div>
     <div class="c mid split">
-      <div class="big r">4<small>hats in 2026, all worn at the same time.</small></div>
+      <div class="big r">4<small>hats in 2026.</small></div>
       <ul class="list r">
         <li><b>1</b><div>Critical environment tech<span>Keeping a data center's power and cooling steady</span></div></li>
         <li><b>2</b><div>Engineering student<span>Kennesaw State</span></div></li>
@@ -152,15 +153,15 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
     </div>
   </section>
 
-  <section class="slide" data-dur="9" aria-label="The false start">
+  <section class="slide" data-dur="9" aria-label="Looking for something">
     <div class="bg quiet"><img class="kb" src="assets/still-turning.webp" alt=""></div>
     <div class="c mid split">
       <div class="r">
         <div class="when">January – August</div>
-        <h2>The <em>false start.</em></h2>
+        <h2>Looking for <em>something.</em></h2>
       </div>
       <div class="r" style="display:grid;gap:1em">
-        <p>I tried a tennis-prediction channel called CourtsideML: 4 videos on TikTok, Shorts, Reels and Facebook by Aug 22. It wasn't me. About a week in, I deleted the site and every account.</p>
+        <p>2026 started rough, after a couple of rough years. I went looking for something to occupy my mind, something different. First try: a tennis-prediction channel called CourtsideML. 4 videos in, I realized it wasn't me.</p>
         <div class="stats"><div class="stat"><b>1 week</b><span>was enough to know it wasn't my work</span></div><div class="stat"><b>Then</b><span>I turned to art and animation, and the year took off</span></div></div>
       </div>
     </div>
@@ -170,8 +171,8 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
     <div class="bg quiet"><img class="kb" src="assets/a-few-grains.webp" alt=""></div>
     <div class="c mid">
       <div class="when r">September</div>
-      <h2 class="r">My first public <em>AI build.</em></h2>
-      <p class="r">At the Microsoft Global Hackathon I built an incident-triage assistant in Python with Azure OpenAI. It reads an incident and helps decide what to look at first.</p>
+      <h2 class="r">My first professional <em>AI build.</em></h2>
+      <p class="r">Not a hobby: something built to be used. At the Microsoft Global Hackathon I built an incident-triage assistant in Python with Azure OpenAI. It reads an incident and helps decide what to look at first.</p>
       <p class="r"><a href="https://github.com/kwameaa-del/incident-triage-assistant">See the code on GitHub</a></p>
     </div>
   </section>
@@ -181,26 +182,29 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
     <div class="c">
       <div class="when r">September 3</div>
       <h2 class="r">Benkum Art <em>is born.</em></h2>
-      <p class="r">I create with my hands: sculpture, acrylics, ceramics, leather. 2026 left no time for all of it, so I started digital, a way to put my work out there and let people reach out.</p>
-      <p class="r">After the first piece, I raised the stakes: one real event from each African country, plus how I felt that day.</p>
-      <div class="big r">54<small>countries make Cycle I, all digital. Cycle II may be made by hand. Every cycle, a new kind of art.</small></div>
+      <p class="r">I've created with my hands before: sculpture, acrylics, ceramics, leather. In 2026 I wanted something new to pour myself into, so I started with digital art, a way to put my work out there and let people reach out.</p>
+      <p class="r">After the first piece, I raised the stakes: one real event from each African country, plus how I felt that day. Loving this creative space is what pulled me into animation.</p>
+      <div class="big r">54<small>countries make Cycle I. Cycle II? Who knows. I surprised myself.</small></div>
     </div>
   </section>
 
   <section class="slide" data-dur="0" data-hold aria-label="How one piece is made">
     <div class="c mid split flip">
-      <button type="button" class="reveal media r" id="reveal" data-s="0" aria-label="Next: the feeling"><img src="assets/yet-to-let-go.webp" alt="Yet to Let Go: hands resting on full, tied sacks in the rain"><span>Seconds to the hand.<br>Time to the day.</span></button>
+      <div class="media miy r">
+        <button type="button" class="reveal" id="reveal" data-s="0" aria-label="Next: the feeling"><img src="assets/what-stayed-open.webp" alt="What Stayed Open: a woman at a shelf, her hand resting on an open book beside a closed one"><span>One real day.<br>One feeling.</span></button>
+        <video class="film" id="film" controls playsinline preload="none" poster="assets/miy-film.jpg" hidden aria-label="Film: a piece that becomes yours"><source src="assets/miy-film.mp4" type="video/mp4"><track kind="captions" src="assets/miy-film.vtt" srclang="en" label="English" default></video>
+      </div>
       <div class="r" style="display:grid;gap:.8em">
         <div class="when">How one piece is made · tap through</div>
-        <h2>Yet to <em>Let Go.</em></h2>
-        <div class="tabs" role="tablist" aria-label="Yet to Let Go">
+        <h2>What Stayed <em>Open.</em></h2>
+        <div class="tabs" role="tablist" aria-label="What Stayed Open">
           <button type="button" role="tab" aria-selected="true" aria-controls="p0" id="t0">1 · The news</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="p1" id="t1">2 · The feeling</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="p2" id="t2">3 · The piece</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="p2" id="t2">3 · The film</button>
         </div>
-        <div class="pane" id="p0" role="tabpanel" aria-labelledby="t0"><p>Early September 2026: as Sudan's pound kept falling, merchants in Omdurman were reported to be holding goods back, afraid they couldn't restock at the same price.</p></div>
-        <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1" hidden><p>"The sack is full and tied. My hand stays on the knot. Outside, the price changes again. My hand is yet to let go."</p></div>
-        <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><p>Hands on the knot of a full, tied sack, rain coming down. Every Benkum piece starts this way: a real day, then a feeling, then the piece.</p></div>
+        <div class="pane" id="p0" role="tabpanel" aria-labelledby="t0"><p>September 23, 2026: Rindwine Amadhila, 30, of Oshakati, Namibia, was profiled for spending part of her university study loan on baking courses, while running a bakery alongside her studies.</p></div>
+        <div class="pane" id="p1" role="tabpanel" aria-labelledby="t1" hidden><p>There was another plan. The closed book belongs to it. Her hand rests on the open one, in no hurry to be anywhere else. Some choices are made by what we keep returning to.</p></div>
+        <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><p>One minute on how a piece becomes yours: start from a piece, bring a memory only you have, and I develop it into a one-of-one, finished by hand.</p><p class="dim" style="font-size:.72em">The customer in the film is an illustrative story. <a href="https://benkum.art/cycle-i/make-it-yours/">See it on benkum.art ↗</a></p></div>
       </div>
     </div>
   </section>
@@ -241,7 +245,7 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
       <div class="r" style="display:grid;gap:.9em">
         <div class="when">November – December</div>
         <h2>Then a <em style="color:var(--otu)">movie.</em></h2>
-        <p><b>Under Cover</b>: Uncle Jabam is the real secret agent. Otubam just wants to look like one. Still not one word of dialogue: two full parts told only through action, faces and the camera.</p>
+        <p><b>Under Cover</b>: Uncle Jabam is the real secret agent. Otubam just wants to look like one. Still not one word of dialogue: two full parts told only through action, faces and the camera. Part 2: December 12.</p>
         <q>It's no dialogue. It's all animated. That's how it tells a story.<cite>Me</cite></q>
         <nav class="links"><a href="https://youtu.be/9Y1x0yPvI3E">Watch Part 1 ↗</a></nav>
       </div>
@@ -253,7 +257,7 @@ a.stat{color:inherit;text-decoration:none;border-radius:12px}a.stat:hover span,a
     <div class="c mid split">
       <div class="big r">2<small>qualifications earned at work, alongside everything else here.</small></div>
       <ul class="list r">
-        <li><b>Feb</b><div>CEQ1<span>The first one, early in the year.</span></div></li>
+        <li><b>Feb</b><div>CEQ1, Critical Environment Qualification, Level 1<span>The first one, early in the year.</span></div></li>
         <li><b>Nov</b><div>QEW1, Qualified Electrical Worker, Level 1<span>It took longer than I planned. I kept going until it was mine.</span></div></li>
       </ul>
     </div>
@@ -339,10 +343,10 @@ const bl=[...bars.children];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cur=-1,t0=0,elapsed=0,paused=false,raf=0;
 
-function vids(s){return [...s.querySelectorAll("video")]}
+function vids(s){return [...s.querySelectorAll("video[data-src]")]}
 function show(i){
   i=(i+slides.length)%slides.length;
-  if(cur>=0){slides[cur].classList.remove("on");vids(slides[cur]).forEach(v=>v.pause())}
+  if(cur>=0){slides[cur].classList.remove("on");slides[cur].querySelectorAll("video").forEach(v=>v.pause())}
   cur=i;const s=slides[i];s.classList.add("on");
   vids(s).forEach(v=>{if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})});
   const nx=slides[(i+1)%slides.length];vids(nx).forEach(v=>{if(!v.src){v.src=v.dataset.src;v.preload="auto"}});
@@ -370,7 +374,7 @@ document.getElementById("again").addEventListener("click",()=>show(0));
 
 /* hold anywhere to pause, like stories */
 let holdT=0,held=false;
-deck.addEventListener("pointerdown",e=>{if(e.target.closest("a,#ctl,.tabs,.reveal,.again"))return;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
+deck.addEventListener("pointerdown",e=>{if(e.target.closest("a,#ctl,.tabs,.reveal,.film,.again"))return;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
 const up=()=>{clearTimeout(holdT);if(held){held=false;setPause(false)}};
 deck.addEventListener("pointerup",up);deck.addEventListener("pointercancel",up);
 deck.addEventListener("click",e=>{if(held)e.stopPropagation()},true);
@@ -383,14 +387,14 @@ addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest('[role=tab]')&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))return;
   if(["ArrowRight","ArrowDown","PageDown","MediaTrackNext"].includes(e.key)){e.preventDefault();show(cur+1)}
   else if(["ArrowLeft","ArrowUp","PageUp","MediaTrackPrevious"].includes(e.key)){e.preventDefault();show(cur-1)}
-  else if((e.key===" "||e.key==="k"||e.key==="MediaPlayPause")&&!(e.target.tagName==="BUTTON"&&e.target.id!=="pp")){e.preventDefault();setPause(!paused)}
+  else if((e.key===" "||e.key==="k"||e.key==="MediaPlayPause")&&!((e.target.tagName==="BUTTON"&&e.target.id!=="pp")||e.target.tagName==="VIDEO")){e.preventDefault();setPause(!paused)}
   else if(e.key==="Home"){show(0)}
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden)setPause(true)});
 
 /* the three-step story */
 const tabs=[...document.querySelectorAll('[role=tab]')],rv=document.getElementById("reveal");
-function pick(i){tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);document.getElementById(t.getAttribute("aria-controls")).hidden=k!==i});rv.dataset.s=i;rv.setAttribute("aria-label",["Next: the feeling","Reveal the piece","Start again from the news"][i]);rv.title=rv.getAttribute("aria-label")}
+function pick(i){tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);document.getElementById(t.getAttribute("aria-controls")).hidden=k!==i});rv.dataset.s=i;const fm=document.getElementById("film");rv.hidden=i===2;fm.hidden=i!==2;if(i!==2)fm.pause();rv.setAttribute("aria-label",["Next: the feeling","Next: the film","Back to the news"][i]);rv.title=rv.getAttribute("aria-label")}
 tabs.forEach((t,i)=>{t.addEventListener("click",e=>{e.stopPropagation();pick(i)});t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(i+(e.key==="ArrowRight"?1:2))%3;pick(n);tabs[n].focus()}})});
 rv.addEventListener("click",e=>{e.stopPropagation();pick((+rv.dataset.s+1)%3)});
 document.querySelectorAll(".slide a,.again").forEach(a=>a.addEventListener("click",e=>e.stopPropagation()));
