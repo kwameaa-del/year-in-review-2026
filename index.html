@@ -172,7 +172,7 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 .yr{position:absolute;inset:auto 0 6% 0;text-align:center;font-weight:900;font-stretch:112%;font-size:min(30vw,48svh);line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:2px #e8b44a40;pointer-events:none;z-index:0}
 .slide.on .yr{animation:yrin 1.6s ease-out forwards}@keyframes yrin{from{opacity:0;transform:translateY(6%)}to{opacity:1;transform:none}}
 .sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.sparks i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);opacity:0}
-.slide.on .sparks i{animation:rise2 5s linear infinite}
+.slide.on.allon .sparks i{animation:rise2 5s linear infinite}
 .sparks i:nth-child(1){left:6%;animation-delay:0s}.sparks i:nth-child(2){left:15%;animation-delay:1.2s}.sparks i:nth-child(3){left:24%;animation-delay:2.6s}.sparks i:nth-child(4){left:33%;animation-delay:.6s}.sparks i:nth-child(5){left:42%;animation-delay:3.4s}.sparks i:nth-child(6){left:51%;animation-delay:1.8s}.sparks i:nth-child(7){left:60%;animation-delay:4s}.sparks i:nth-child(8){left:69%;animation-delay:.3s}.sparks i:nth-child(9){left:78%;animation-delay:2.2s}.sparks i:nth-child(10){left:87%;animation-delay:3s}.sparks i:nth-child(11){left:94%;animation-delay:1s}.sparks i:nth-child(12){left:47%;animation-delay:4.5s}
 @keyframes rise2{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-95svh)}}
 .goalh{line-height:1}.mil{display:block;font-size:1.5em;background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -301,6 +301,23 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
 .slots li.f{border:1px solid #5be37d88;background:#5be37d1c;animation:slotin .3s ease-out}@keyframes slotin{from{background:#5be37d55;box-shadow:0 0 18px #5be37d}}.slots li.f::before{background:#5be37d;color:#0b0c0f}
 .puzzle.solved{border-color:#5be37d;box-shadow:0 0 30px #5be37d44}.puzzle.solved .pzstat{color:#5be37d}
 @media (max-aspect-ratio:1/1){.puzzle{padding:.6em .7em}.slots li{min-height:1.7em}}
+[aria-label="2027"] .h3{transition:filter .45s,opacity .45s,box-shadow .45s}
+.slide.on .h3{pointer-events:auto;cursor:pointer}
+.h3:not(.lit){filter:grayscale(1) brightness(.62)}
+.h3:not(.lit) .h3t,.h3:not(.lit) ul,.h3:not(.lit) .h3f{filter:blur(3px)}
+.h3 .h3t,.h3 ul,.h3 .h3f{transition:filter .45s}
+.h3.lit{box-shadow:inset 0 3px 0 var(--hc),0 0 32px color-mix(in srgb,var(--hc) 40%,transparent);animation:cardon .5s ease-out}
+@keyframes cardon{0%{transform:scale(.97)}60%{transform:scale(1.03)}100%{transform:none}}
+.h3:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pwr{margin-left:auto;font-size:.82em;letter-spacing:.08em;padding:.15em .55em;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.slide.on .h3:not(.lit) .pwr{animation:breathe 1.6s ease-in-out infinite}
+.h3.lit .pwr{background:var(--hc);color:#0b0c0f;border-color:var(--hc)}
+[aria-label="2027"] .sysok i:not(.lit){background:#ffffff30;box-shadow:none;animation:none}
+[aria-label="2027"]:not(.allon) .sysok{color:#ffffffa0}
+[aria-label="2027"] .yr{transition:color 1.2s,-webkit-text-stroke-color 1.2s}
+[aria-label="2027"].allon .yr{color:#e8b44a12;-webkit-text-stroke-color:#e8b44a88}
+[aria-label="2027"].allon h2 em{text-shadow:0 0 30px #e8b44a99}
+@media (prefers-reduced-motion:reduce){.h3.lit,.slide.on .h3 .pwr{animation:none!important}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font-size:.78em;font-weight:800;background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;min-height:46px;padding:.4em 1.1em;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -563,23 +580,23 @@ a.inl{color:var(--gold);font-weight:800;text-decoration:underline;text-underline
     <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="c mid nx">
       <div class="r nxhead">
-        <div class="when">Next stop · 2027 <span class="sysok"><i style="--sc:#5be37d"></i><i style="--sc:var(--gold)"></i><i style="--sc:var(--otu)"></i>All three systems on</span></div>
+        <div class="when">Next stop · 2027 <span class="sysok"><i style="--sc:#5be37d"></i><i style="--sc:var(--gold)"></i><i style="--sc:var(--otu)"></i><b class="systxt">All three systems on</b></span></div>
         <h2>Build systems <em>that scale.</em></h2>
       </div>
       <div class="hat3">
-        <article class="h3 work">
-          <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="7"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></g></svg><span>Work</span></div>
+        <article class="h3 work" tabindex="0" role="button" aria-pressed="false">
+          <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="7"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></g></svg><span>Work</span><span class="pwr">Switch on</span></div>
           <b class="h3t">Keep critical systems running, and make them smarter.</b>
           <ul><li>Grow deeper in critical facilities</li><li>Automate the repetitive work</li><li>Earn security and networking certifications</li></ul>
         </article>
-        <article class="h3 school">
-          <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8L2 18l22 10 22-10z" fill="currentColor"/><path d="M11 23v9c0 3 6 7 13 7s13-4 13-7v-9l-13 6z" fill="currentColor" opacity=".75"/></svg><span>School</span></div>
+        <article class="h3 school" tabindex="0" role="button" aria-pressed="false">
+          <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8L2 18l22 10 22-10z" fill="currentColor"/><path d="M11 23v9c0 3 6 7 13 7s13-4 13-7v-9l-13 6z" fill="currentColor" opacity=".75"/></svg><span>School</span><span class="pwr">Switch on</span></div>
           <b class="h3t">BS, Industrial &amp; Systems Engineering.</b>
           <ul><li>Engineering Standing by Fall 2027</li><li>Spring: Calculus I, MATLAB, Engineering Graphics, ISYE Lab</li><li>Apply to Double Owl (BS + MS)</li></ul>
           <i class="h3f">Graduating Spring 2029</i>
         </article>
-        <article class="h3 make">
-          <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M20 17l11 7-11 7z" fill="currentColor"/></svg><span>Creator</span></div>
+        <article class="h3 make" tabindex="0" role="button" aria-pressed="false">
+          <div class="h3top"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M20 17l11 7-11 7z" fill="currentColor"/></svg><span>Creator</span><span class="pwr">Switch on</span></div>
           <b class="h3t"><span class="mil">1 Million</span> everything.</b>
           <ul><li>1 million views</li><li>1 million subscribers</li><li><b class="yk">Yɛn kɔ.</b></li></ul>
         </article>
@@ -642,14 +659,14 @@ document.getElementById("again").addEventListener("click",()=>show(0));
 
 /* hold anywhere to pause, like stories */
 let holdT=0,held=false;
-deck.addEventListener("pointerdown",e=>{if(e.target.closest("a,#ctl,.tabs,.reveal,.film,.again,.panel,.case,.mapw,.hold,.puzzle"))return;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
+deck.addEventListener("pointerdown",e=>{if(e.target.closest("a,#ctl,.tabs,.reveal,.film,.again,.panel,.case,.mapw,.hold,.puzzle,.hat3"))return;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
 const up=()=>{clearTimeout(holdT);if(held){held=false;setPause(false)}};
 deck.addEventListener("pointerup",up);deck.addEventListener("pointercancel",up);
 deck.addEventListener("click",e=>{if(held)e.stopPropagation()},true);
 /* swipe */
 let sx=0,sy=0;
 deck.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-deck.addEventListener("touchend",e=>{if(e.target.closest&&e.target.closest(".case,.hold,.panel,.puzzle"))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1))}},{passive:true});
+deck.addEventListener("touchend",e=>{if(e.target.closest&&e.target.closest(".case,.hold,.panel,.puzzle,.hat3"))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1))}},{passive:true});
 /* keys and TV remotes */
 addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest('[role=tab]')&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))return;
@@ -719,8 +736,16 @@ pzB.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();pzTouched=true
 pz.addEventListener("click",stopC);
 function pzDemo(){if(pzTouched||pz.classList.contains("solved")||slides[cur]!==pzS)return;const b=pzB.find(x=>x.dataset.k==String(pzN+1));pzPlace(b);if(pzN<5)pzAuto=setTimeout(pzDemo,700)}
 function pzReset(){clearTimeout(pzAuto);pzN=0;pzTouched=false;pz.classList.remove("solved");pzS.dataset.dur="12";pzT.textContent="Tap my plan in order";pzB.forEach(b=>b.classList.remove("used","buzz","out"));pzL.forEach(l=>{l.textContent="";l.classList.remove("f")});pzAuto=setTimeout(pzDemo,5000)}
+/* 6. switch on 2027 */
+const y7=slides.find(x=>x.getAttribute("aria-label")==="2027"),y7c=[...y7.querySelectorAll(".h3")],y7d=[...y7.querySelectorAll(".sysok i")],y7t=y7.querySelector(".systxt");let y7T=0,y7Touched=false;
+function y7on(c){if(c.classList.contains("lit"))return;c.classList.add("lit");c.setAttribute("aria-pressed","true");c.querySelector(".pwr").textContent="On ✓";y7d[y7c.indexOf(c)].classList.add("lit");
+  const n=y7c.filter(x=>x.classList.contains("lit")).length;y7t.textContent=n===3?"All three systems on":`${n} of 3 systems on`;if(n===3)y7.classList.add("allon")}
+y7c.forEach(c=>{c.addEventListener("click",e=>{e.stopPropagation();y7Touched=true;clearTimeout(y7T);y7on(c)});
+  c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();y7Touched=true;clearTimeout(y7T);y7on(c)}})});
+function y7demo(){if(y7Touched||slides[cur]!==y7)return;const c=y7c.find(x=>!x.classList.contains("lit"));if(!c)return;y7on(c);y7T=setTimeout(y7demo,700)}
+function y7reset(){clearTimeout(y7T);y7Touched=false;y7.classList.remove("allon");y7c.forEach(c=>{c.classList.remove("lit");c.setAttribute("aria-pressed","false");c.querySelector(".pwr").textContent="Switch on"});y7d.forEach(d=>d.classList.remove("lit"));y7t.textContent="Tap each card to switch on 2027";y7T=setTimeout(y7demo,6000)}
 /* reset each interactive slide when it comes on screen */
-const _show=show;show=function(i){_show(i);const s=slides[cur];if(s===boot)resetBoot();if(s.contains(cs))caseReset();if(s===job)jobReset();if(s===pzS)pzReset();else clearTimeout(pzAuto);if(!s.contains(mp)){pickEl.hidden=true}};
+const _show=show;show=function(i){_show(i);const s=slides[cur];if(s===boot)resetBoot();if(s.contains(cs))caseReset();if(s===job)jobReset();if(s===pzS)pzReset();else clearTimeout(pzAuto);if(s===y7)y7reset();else clearTimeout(y7T);if(!s.contains(mp)){pickEl.hidden=true}};
 
 const start=parseInt(location.hash.slice(1),10);
 show(Number.isFinite(start)&&start>0?start-1:0);
